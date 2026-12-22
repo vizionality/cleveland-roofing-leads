@@ -12,8 +12,8 @@ export function Logo({
       className={className}
       src={variant === "nav" ? "/logo-nav.png" : "/logo.png"}
       alt="Cleveland Home Roofing"
-      width={512}
-      height={512}
+      width={variant === "nav" ? 435 : 512}
+      height={variant === "nav" ? 382 : 512}
       priority
     />
   );

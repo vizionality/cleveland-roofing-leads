@@ -47,7 +47,7 @@ button, input, textarea, select { font: inherit; }
 
 .site-header {
   background: var(--white);
-  padding: 12px 0;
+  padding: 6px 0;
 }
 .header-bar {
   width: min(var(--max), calc(100% - 32px));
@@ -58,7 +58,7 @@ button, input, textarea, select { font: inherit; }
   gap: 12px 18px;
 }
 .logo-link { display: flex; justify-content: flex-start; }
-.logo-link img, .logo-link svg { width: 108.8px; height: 108.8px; }
+.logo-link img, .logo-link svg { width: 92.4px; height: 81.2px; }
 .nav {
   display: flex;
   justify-content: center;
@@ -556,7 +556,7 @@ button, input, textarea, select { font: inherit; }
     left: -48%;
     top: -6%;
   }
-  .logo-link img, .logo-link svg { width: 91.8px; height: 91.8px; }
+  .logo-link img, .logo-link svg { width: 78px; height: 68.5px; }
   .offer-bar { flex-direction: column; align-items: flex-start; }
   .header-bar {
     grid-template-columns: auto minmax(0, 1fr);
@@ -580,6 +580,6 @@ button, input, textarea, select { font: inherit; }
   .header-phone { font-size: 13px; }
 }
 @media (max-width: 420px) {
-  .logo-link img, .logo-link svg { width: 71.4px; height: 71.4px; }
+  .logo-link img, .logo-link svg { width: 60.7px; height: 53.3px; }
   .header-actions { flex-direction: column; align-items: flex-end; gap: 6px; }
 }

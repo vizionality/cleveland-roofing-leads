@@ -16,10 +16,10 @@ Get the owner's OK before you:
 
 ## Branches
 
-- The site code is on `cursor/cleveland-roofing-site-10e3`. Until PR #1 is merged, `main` holds only the initial commit, so don't start work from `main`.
-- Production has been deployed from commits on that branch, not from `main`.
-- Vercel is connected to this repo, so a push starts a Vercel build. Treat pushing as a step that needs the owner's OK.
-- Once PR #1 is merged, work from `main` and update this section.
+- `main` holds the site code, and Vercel deploys production from it. Merging into `main` publishes to the live site.
+- Start each change on a new branch from `main` and open a pull request. Don't push to `main` directly.
+- Pushing a branch starts a Vercel preview build. Get the owner's OK before pushing.
+- `cursor/cleveland-roofing-site-10e3` is the old site branch, merged in PR #1. Don't build on it.
 
 ## Commands
 
@@ -117,6 +117,5 @@ Remove items as they are finished.
 
 - Replace the placeholder phone, email, and reviews (waiting on the owner)
 - Add GA4 and GTM (waiting on the IDs)
-- Decide whether to merge PR #1 into `main`
 - Verify the site in Google Search Console and Bing Webmaster Tools, and submit the sitemap
 - Review the privacy policy and terms

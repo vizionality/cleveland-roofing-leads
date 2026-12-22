@@ -1,0 +1,122 @@
+# Cleveland Home Roofing
+
+Lead-generation site for Cleveland, Ohio roofing. Homeowners use a form to request roof repair, replacement, leak, storm, inspection, or gutter help. Requests are shared with local roofing contractors.
+
+Live site: https://clevelandhomeroofing.com
+
+**This repo is public.** Never commit secrets, tokens, `.env` files (other than `.env.example`), or real lead data.
+
+## Ask first
+
+Get the owner's OK before you:
+
+- merge anything into `main`
+- deploy, or change any production setting (Vercel, DNS, environment variables, Blob store)
+- change the design
+
+## Branches
+
+- The site code is on `cursor/cleveland-roofing-site-10e3`. Until PR #1 is merged, `main` holds only the initial commit, so don't start work from `main`.
+- Production has been deployed from commits on that branch, not from `main`.
+- Vercel is connected to this repo, so a push starts a Vercel build. Treat pushing as a step that needs the owner's OK.
+- Once PR #1 is merged, work from `main` and update this section.
+
+## Commands
+
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # also runs scripts/migrate.mjs, which does nothing unless DATABASE_URL is set
+npm run lint
+```
+
+There is no automated test suite. If `DATABASE_URL` is set, `npm run build` applies migrations to that database, so don't build locally against a production one.
+
+## Before you finish a change
+
+1. Run `npm run build` and `npm run lint`.
+2. Check the affected pages at desktop and mobile widths.
+3. Show the owner screenshots of both.
+
+## Stack and layout
+
+Next.js 15 App Router, React 19, TypeScript, plain CSS in `src/app/globals.css`. Hosted on Vercel in the project `cleveland-home-roofing`.
+
+| What | Where |
+| --- | --- |
+| Phone, email, hours, nav, analytics IDs | `src/config/site.ts` |
+| Service pages (6) | `src/data/services.ts` |
+| Local pages (16) | `src/data/areas.ts` |
+| Blog posts (10) | `src/data/posts.ts` |
+| FAQs | `src/data/faqs.ts` |
+| Page hero and form | `src/components/PageHero.tsx`, `src/components/LeadForm.tsx` |
+| Metadata and JSON-LD | `src/lib/seo.ts`, `src/lib/schema.ts` |
+| Lead validation and storage | `src/lib/leads.ts`, `src/lib/leadLimits.ts`, `src/lib/leadBlob.ts` |
+
+`README.md` covers setup in more detail. `IMAGES.md` lists the source and license of every photo. Update it whenever you add or replace one.
+
+## Pages
+
+- `/`, `/about`, `/contact`, `/privacy`, `/terms`
+- `/services` and `/services/[slug]`: roof-repair, roof-replacement, storm-damage, leak-repair, roof-inspection, gutters
+- `/service-area` and `/service-area/[slug]`: cleveland, lakewood, parma, cleveland-heights, shaker-heights, euclid, garfield-heights, maple-heights, south-euclid, university-heights, brooklyn, parma-heights, fairview-park, rocky-river, westlake, strongsville
+- `/blog` and `/blog/[slug]`
+- `/llms.txt`, `/sitemap.xml`, `/robots.txt`
+
+## Design rules
+
+The design follows the original landing template: same colors, style, and section order.
+
+- **Colors:** use the variables in `globals.css`. Red `#c0392b`, dark sections `#1f1f1f` to `#232323`, cream `#f6efe4`, light gray `#f2f2f2`.
+- **Header:** logo on the left, phone link and red "Request Quote" button on the right. Keep it short, about 93px on desktop.
+- **Logos:** the nav logo (`public/logo-nav.png`) is transparent, with no black fill and no circular rings, and is 15% smaller than the original. The footer uses the full circular emblem (`public/logo.png`).
+- **Watermark:** the dark hero, dark inner-page headers, and dark footer each have one large roof-and-chimney watermark (`public/patterns/roof-watermark.svg`). Never use small repeating icons, and keep it sharp.
+- **Hero and form:** every page except the blog opens with the dark hero, with the "Request service" form on the right. Each of those pages has exactly one form, in the hero. On mobile it stacks under the headline.
+- **Blog:** no forms on the index or posts. "Request a quote" links go to `/contact`.
+
+## Content rules
+
+- Don't invent reviews, ratings, license numbers, years in business, or a street address.
+- Don't add LocalBusiness markup until there is a real address.
+- Don't invent GTM or GA4 IDs. Leave them blank until the owner supplies them.
+- The phone (216) 555-0148, the email hello@example.com, and the review cards are placeholders. Replace them only with real details from the owner.
+- Each local page has its own copy, FAQs, and structure. Don't turn them into copies of each other, because Google penalizes duplicate content.
+
+## SEO and GEO
+
+- Every page needs a unique title, meta description, canonical URL, and Open Graph/Twitter tags. Use `pageMetadata()` in `src/lib/seo.ts`.
+- JSON-LD covers Organization, WebSite, BreadcrumbList, Service, FAQPage, and BlogPosting.
+- FAQ sections put the answer first.
+- `robots.txt` allows search engines and AI crawlers. Keep it that way.
+
+## Leads
+
+- Forms POST to `/api/leads`: name, phone, ZIP, email, issue, details, source page, UTM parameters, gclid, referrer, and landing page.
+- Limits: name 80, phone 20, ZIP 5, email 120, issue 80, details 1000. Requests over 4096 bytes are rejected. The form and the API share `src/lib/leadLimits.ts`.
+- **On Vercel:** each lead is a private JSON object under `leads/` in the private Blob store `cleveland-home-roofing-leads`. The form must report success only after the lead is saved durably.
+- **Locally:** leads go to `data/leads.jsonl` and a local database in `.pglite/`. Both are gitignored.
+- **Reading saved leads:** `GET /api/leads/export` with `Authorization: Bearer <LEADS_EXPORT_SECRET>`. Ask the owner for the secret if you need it. Never commit it or use it in client code.
+- Leads are real people's contact details. Don't paste them into commits, PRs, issues, or logs. Don't send test submissions to the live site without asking.
+
+## Environment variables
+
+See `.env.example`. Put local values in `.env.local`, which is gitignored.
+
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Defaults to https://clevelandhomeroofing.com |
+| `NEXT_PUBLIC_GTM_ID`, `NEXT_PUBLIC_GA4_ID` | Blank for now. GA4 loads directly only when GTM is not set |
+| `BLOB_READ_WRITE_TOKEN`, `BLOB_STORE_ID` | Set by Vercel |
+| `LEADS_EXPORT_SECRET` | Protects the lead export |
+| `LEADS_WEBHOOK_URL` | Optional: forwards each lead to a CRM, Zapier, or Make |
+| `DATABASE_URL` | Optional: also saves leads to Postgres |
+
+## Still to do
+
+Remove items as they are finished.
+
+- Replace the placeholder phone, email, and reviews (waiting on the owner)
+- Add GA4 and GTM (waiting on the IDs)
+- Decide whether to merge PR #1 into `main`
+- Verify the site in Google Search Console and Bing Webmaster Tools, and submit the sitemap
+- Review the privacy policy and terms

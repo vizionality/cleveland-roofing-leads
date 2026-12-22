@@ -52,6 +52,7 @@ Next.js 15 App Router, React 19, TypeScript, plain CSS in `src/app/globals.css`.
 | Page hero and form | `src/components/PageHero.tsx`, `src/components/LeadForm.tsx` |
 | Search: matching, index, header panel | `src/lib/search.ts`, `src/lib/searchIndex.ts`, `src/components/SearchPanel.tsx` |
 | Metadata and JSON-LD | `src/lib/seo.ts`, `src/lib/schema.ts` |
+| Phone leads from Retell | `src/lib/retell.ts`, `src/app/api/retell/route.ts` |
 | Lead validation and storage | `src/lib/leads.ts`, `src/lib/leadLimits.ts`, `src/lib/leadBlob.ts`, `src/lib/leadEmail.ts` |
 
 `README.md` covers setup in more detail. `IMAGES.md` lists the source and license of every photo. Update it whenever you add or replace one.
@@ -107,6 +108,7 @@ The design follows the original landing template: same colors, style, and sectio
 - The form must also work without JavaScript: it posts to the same API, then shows `/request/sent` or `/request/problem` (both noindex, and left out of the sitemap).
 - **On Vercel:** each lead is a private JSON object under `leads/` in the private Blob store `cleveland-home-roofing-leads`. The form must report success only after the lead is saved durably.
 - **Locally:** leads go to `data/leads.jsonl` and a local database in `.pglite/`. Both are gitignored.
+- **Phone leads:** Retell posts each call to `/api/retell`, signed with `RETELL_WEBHOOK_API_KEY`. They are saved and emailed like form leads. If `phoneCall.okToShare` is false, never send the lead to a contractor or any outside service. The field names must match the Retell agent's Post Call Extraction fields.
 - **Reading saved leads:** `GET /api/leads/export` with `Authorization: Bearer <LEADS_EXPORT_SECRET>`. Ask the owner for the secret if you need it. Never commit it or use it in client code.
 - Leads are real people's contact details. Don't paste them into commits, PRs, issues, or logs. Don't send test submissions to the live site without asking.
 
@@ -122,6 +124,7 @@ See `.env.example`. Put local values in `.env.local`, which is gitignored.
 | `LEADS_EXPORT_SECRET` | Protects the lead export |
 | `LEADS_WEBHOOK_URL` | Optional: forwards each lead to a CRM, Zapier, or Make |
 | `RESEND_API_KEY`, `LEADS_EMAIL_TO`, `LEADS_EMAIL_FROM` | Optional: email each lead through Resend. Keep the real address out of the repo |
+| `RETELL_WEBHOOK_API_KEY` | Checks that phone leads really come from Retell. Without it, phone leads are not saved |
 | `DATABASE_URL` | Optional: also saves leads to Postgres |
 
 ## Still to do

@@ -45,6 +45,15 @@ Each valid form POST to `/api/leads` is validated and saved.
 4. **Optional webhook:** set `LEADS_WEBHOOK_URL` to a CRM, Zapier, Make, or custom endpoint. The same JSON payload is POSTed there after the lead is saved. If the webhook fails, the homeowner still sees success and the failure is logged with the lead ID only.
 5. **Optional email:** set `RESEND_API_KEY` and `LEADS_EMAIL_TO` to email each saved lead through [Resend](https://resend.com). Email failures are handled like webhook failures. Without `LEADS_EMAIL_FROM`, Resend's test sender is used, which only delivers to the Resend account's own address.
 
+### Phone leads
+
+An AI assistant from [Retell](https://www.retellai.com) answers the phone. After each call, Retell posts the details to `/api/retell`, and they are saved and emailed the same way as form leads, with `source` set to `phone-call` and the call details under `phoneCall`.
+
+- Set `RETELL_WEBHOOK_API_KEY` to the Retell API key marked with the webhook badge, then set the agent's webhook URL to `https://clevelandhomeroofing.com/api/retell`. Requests without a valid Retell signature are rejected.
+- `phoneCall.okToShare` is true only when the caller clearly agreed to share their details. Otherwise the email subject starts with `[DO NOT SHARE]`, and the lead is not sent to `LEADS_WEBHOOK_URL`.
+- Browser test calls and hang-ups with no details are not saved.
+- The field names in `src/lib/retell.ts` must match the agent's Post Call Extraction fields.
+
 To read saved Blob leads, set `LEADS_EXPORT_SECRET` and call `GET /api/leads/export` with `Authorization: Bearer <secret>`. The response is JSON. Pass `cursor` from the previous response while `hasMore` is true. You can also list the private `leads/` prefix in the Vercel Blob dashboard. Do not put the export secret in client code.
 
 Payload fields include name, phone, ZIP, email, issue, details, source page, UTM parameters, Google click IDs (gclid, gbraid, wbraid), the Meta click ID (fbclid), referrer, and landing page.

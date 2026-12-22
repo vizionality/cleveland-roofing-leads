@@ -7,15 +7,29 @@ export function Logo({
   className?: string;
   variant?: "default" | "nav";
 }) {
+  if (variant === "nav") {
+    return (
+      <Image
+        className={className}
+        src="/logo-nav.svg"
+        alt="Cleveland Home Roofing"
+        width={435}
+        height={382}
+        unoptimized
+        priority
+      />
+    );
+  }
+
   return (
     <Image
       className={className}
-      src={variant === "nav" ? "/logo-nav.png" : "/logo.png"}
+      src="/logo.png"
       alt="Cleveland Home Roofing"
-      width={variant === "nav" ? 435 : 512}
-      height={variant === "nav" ? 382 : 512}
-      sizes={variant === "nav" ? "93px" : "112px"}
-      priority={variant === "nav"}
+      width={512}
+      height={512}
+      // Twice the 112px display size, so the small lettering stays sharp.
+      sizes="224px"
     />
   );
 }

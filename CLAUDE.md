@@ -69,7 +69,7 @@ The design follows the original landing template: same colors, style, and sectio
 
 - **Colors:** use the variables in `globals.css`. Red `#c0392b`, dark sections `#1f1f1f` to `#232323`, cream `#f6efe4`, light gray `#f2f2f2`.
 - **Header:** logo on the left, phone link and red "Request Quote" button on the right. Keep it short, about 93px on desktop.
-- **Logos:** the nav logo (`public/logo-nav.png`) is transparent, with no black fill and no circular rings, and is 15% smaller than the original. The footer uses the full circular emblem (`public/logo.png`).
+- **Logos:** the nav logo (`public/logo-nav.svg`, a vector traced from `public/logo-nav.png`) is transparent, with no black fill and no circular rings, and is 15% smaller than the original. The footer uses the full circular emblem (`public/logo.png`).
 - **Home hero:** the home page hero uses a photo (`public/images/hero-craftsman.jpg`) under a dark overlay, with no watermark. Keep the text at 4.5:1 contrast or better against it.
 - **Watermark:** the dark inner-page heroes, dark inner-page headers, and dark footer each have one large roof-and-chimney watermark (`public/patterns/roof-watermark.svg`). Never use small repeating icons, and keep it sharp.
 - **Hero and form:** every page except the blog opens with the dark hero, with the "Request service" form on the right. Each of those pages has exactly one form, in the hero. On mobile it stacks under the headline.

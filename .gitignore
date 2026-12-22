@@ -43,4 +43,5 @@ next-env.d.ts
 # local lead store
 /data/*.json
 /data/*.jsonl
+.pglite/
 !.env.example

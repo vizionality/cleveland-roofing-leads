@@ -1,0 +1,20 @@
+create table if not exists leads (
+  id text primary key,
+  created_at timestamptz not null,
+  name text not null,
+  phone text not null,
+  zip text not null,
+  email text not null default '',
+  issue text not null,
+  details text not null default '',
+  source text not null default '',
+  page text not null default '',
+  utm_source text not null default '',
+  utm_medium text not null default '',
+  utm_campaign text not null default '',
+  utm_term text not null default '',
+  utm_content text not null default '',
+  gclid text not null default '',
+  referrer text not null default '',
+  landing_page text not null default ''
+);

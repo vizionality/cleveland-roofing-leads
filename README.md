@@ -38,9 +38,9 @@ npm start
 
 Each valid form POST to `/api/leads` is validated and saved.
 
-1. **Local / this environment:** leads append to `data/leads.jsonl`. That file is gitignored.
-2. **Production webhook:** set `LEADS_WEBHOOK_URL` to a CRM, Zapier, Make, or custom endpoint. The same JSON payload is POSTed there.
-3. **Do not rely on the JSONL file alone on serverless hosts.** Disk is ephemeral. David should supply a webhook URL or another persistent store before ads run.
+1. **Local / this environment:** leads append to `data/leads.jsonl` and are also saved in a local database. The JSONL file is gitignored.
+2. **Published host:** leads are saved in the app's Postgres database. A local JSONL file is not kept there.
+3. **Optional webhook:** set `LEADS_WEBHOOK_URL` to a CRM, Zapier, Make, or custom endpoint. The same JSON payload is POSTed there.
 
 Payload fields include name, phone, ZIP, email, issue, details, source page, UTM parameters, gclid, referrer, and landing page.
 

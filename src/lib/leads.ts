@@ -1,5 +1,6 @@
 import { mkdir, appendFile } from "node:fs/promises";
 import path from "node:path";
+import { sql } from "@/lib/db";
 
 export type LeadRecord = {
   id: string;
@@ -34,6 +35,40 @@ class FileLeadStore implements LeadStore {
   }
 }
 
+class DatabaseLeadStore implements LeadStore {
+  async save(lead: LeadRecord) {
+    await sql(
+      `insert into leads (
+        id, created_at, name, phone, zip, email, issue, details, source, page,
+        utm_source, utm_medium, utm_campaign, utm_term, utm_content, gclid, referrer, landing_page
+      ) values (
+        $1, $2, $3, $4, $5, $6, $7, $8, $9, $10,
+        $11, $12, $13, $14, $15, $16, $17, $18
+      )`,
+      [
+        lead.id,
+        lead.createdAt,
+        lead.name,
+        lead.phone,
+        lead.zip,
+        lead.email,
+        lead.issue,
+        lead.details,
+        lead.source,
+        lead.page,
+        lead.utmSource,
+        lead.utmMedium,
+        lead.utmCampaign,
+        lead.utmTerm,
+        lead.utmContent,
+        lead.gclid,
+        lead.referrer,
+        lead.landingPage,
+      ],
+    );
+  }
+}
+
 class WebhookLeadStore implements LeadStore {
   constructor(private url: string) {}
   async save(lead: LeadRecord) {
@@ -58,7 +93,9 @@ class CompositeLeadStore implements LeadStore {
 }
 
 export function getLeadStore(): LeadStore {
-  const stores: LeadStore[] = [new FileLeadStore()];
+  const published = (process.env.CURSOR_APP_ID?.trim() ?? "") !== "";
+  const stores: LeadStore[] = [new DatabaseLeadStore()];
+  if (!published) stores.unshift(new FileLeadStore());
   const webhook = process.env.LEADS_WEBHOOK_URL?.trim();
   if (webhook) stores.push(new WebhookLeadStore(webhook));
   return new CompositeLeadStore(stores);

@@ -9,8 +9,6 @@ export const site = {
   city: "Cleveland, Ohio",
   serviceArea: "Greater Cleveland",
   hours: "Monday–Saturday, 8:00 a.m. to 6:00 p.m.",
-  placeholderNotice:
-    "Placeholder contact details. Replace the phone number, email, and any address before launch.",
 } as const;
 
 // 555-01xx numbers and example.com addresses are reserved for fictional use.

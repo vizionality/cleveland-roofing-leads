@@ -51,7 +51,6 @@ export default function ContactPage() {
               follow-up in Greater Cleveland. Include your ZIP code. Sending the form does not hire a
               contractor.
             </p>
-            <p className="muted">{site.placeholderNotice}</p>
             <p>
               Phone: <a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a>
             </p>

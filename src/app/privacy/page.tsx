@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { site } from "@/config/site";
@@ -8,7 +9,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
   description:
-    "Placeholder privacy policy for Cleveland Home Roofing, covering lead-form details, campaign parameters, and analytics placeholders.",
+    "How Cleveland Home Roofing handles the details you send in a roofing request, along with campaign parameters and analytics.",
   path: "/privacy",
 });
 
@@ -27,7 +28,7 @@ export default function PrivacyPage() {
         crumbs={[{ href: "/", label: "Home" }, { href: "/privacy", label: "Privacy Policy" }]}
         eyebrow="Legal"
         title="Privacy Policy"
-        lead="This placeholder policy explains what Cleveland Home Roofing collects when a homeowner sends a roofing request."
+        lead="What we collect when you send a roofing request, how it is used, and who it may be shared with."
         source="privacy"
         secondaryHref="/contact"
         secondaryLabel="Contact"
@@ -35,8 +36,8 @@ export default function PrivacyPage() {
       <section className="section">
         <div className="narrow prose">
           <p className="answer-first">
-            This placeholder policy explains what {site.name} collects when a homeowner sends a
-            roofing request. Update it with counsel before launch.
+            This policy explains what {site.name} collects when a homeowner sends a
+            roofing request.
           </p>
           <h2>Information we collect</h2>
           <p>
@@ -56,8 +57,7 @@ export default function PrivacyPage() {
           </p>
           <h2>Contact</h2>
           <p>
-            Questions can be sent to {site.email} or {site.phoneDisplay}. These are placeholder
-            contact details.
+            Send privacy questions through the <Link href="/contact">contact page</Link>.
           </p>
         </div>
       </section>

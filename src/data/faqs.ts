@@ -23,7 +23,7 @@ export const homeFaqs: FaqItem[] = [
   },
   {
     q: "How do I request a roofing estimate?",
-    a: "Fill out the form on this page or call the placeholder number. Share your name, phone, ZIP code, and what is happening with the roof. There is no obligation to hire anyone after you request a callback.",
+    a: "Fill out the form on this page. Share your name, phone, ZIP code, and what is happening with the roof. There is no obligation to hire anyone after you request a callback.",
   },
   {
     q: "When is a good time for a roof inspection in Cleveland?",

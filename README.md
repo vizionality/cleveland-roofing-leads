@@ -31,6 +31,7 @@ npm start
 - `/about`
 - `/contact`
 - `/blog` and 10 posts under `/blog/[slug]`
+- `/search?q=` site search, not indexed
 - `/privacy`
 - `/terms`
 

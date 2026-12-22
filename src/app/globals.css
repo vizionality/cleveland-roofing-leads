@@ -42,10 +42,22 @@ button, input, textarea, select { font: inherit; }
 }
 .skip-link:focus { left: 8px; top: 8px; }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .wrap { width: min(var(--max), calc(100% - 32px)); margin: 0 auto; }
 .narrow { width: min(760px, calc(100% - 32px)); margin: 0 auto; }
 
 .site-header {
+  position: relative;
+  z-index: 50;
   background: var(--white);
   padding: 6px 0;
 }
@@ -91,6 +103,69 @@ button, input, textarea, select { font: inherit; }
   font-size: 13px;
   white-space: nowrap;
 }
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: #333;
+  cursor: pointer;
+}
+.icon-btn:hover, .icon-btn[aria-expanded="true"] { color: var(--red); }
+.icon-btn svg { width: 22px; height: 22px; }
+.menu-toggle { display: none; }
+
+.search-panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--white);
+  border-top: 3px solid var(--red);
+  box-shadow: var(--shadow);
+  padding: 20px 0;
+}
+.search-form { display: flex; gap: 10px; align-items: center; }
+.search-form input {
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  border: 1px solid #767676;
+  border-radius: 6px;
+  padding: 0 12px;
+  background: white;
+  color: var(--text);
+}
+.search-form input:focus { outline: 2px solid var(--red); outline-offset: 1px; }
+.page-hero .search-form { max-width: 620px; margin-top: 18px; }
+.page-hero .search-form input:focus { outline-color: white; outline-offset: 2px; }
+.search-status { margin: 14px 0 0; color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
+.search-results { list-style: none; margin: 12px 0 0; padding: 0; }
+.search-results li { border-top: 1px solid var(--line); }
+.search-results a { display: block; padding: 11px 0; text-decoration: none; }
+.search-results a:hover .search-title { color: var(--red); text-decoration: underline; }
+.search-kind {
+  display: block;
+  color: var(--red);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.search-title { display: block; font-size: 15px; font-weight: 800; }
+.search-summary { display: block; color: var(--muted); font-size: 13px; }
+.search-all { display: inline-block; margin-top: 12px; color: var(--red); font-weight: 800; }
+.section.search-page h2 { font-size: 22px; overflow-wrap: anywhere; }
+.search-page .search-results a { padding: 16px 0; }
+.search-page .search-title { font-size: 18px; }
+.search-page .search-summary { font-size: 15px; }
 
 .hero-shell { padding: 0 16px 8px; }
 .hero {
@@ -593,8 +668,48 @@ button, input, textarea, select { font: inherit; }
   .header-actions { gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
   .header-quote { padding: 8px 10px; font-size: 12px; }
   .header-phone { font-size: 13px; }
+  .header-bar {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "logo actions menu";
+    column-gap: 8px;
+  }
+  .menu-toggle { display: inline-flex; grid-area: menu; margin-right: -10px; }
+  .menu-toggle svg { width: 26px; height: 26px; }
+  .nav { display: none; }
+  .nav-open {
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 4px 12px 10px;
+    background: var(--white);
+    border-top: 3px solid var(--red);
+    box-shadow: var(--shadow);
+    font-size: 15px;
+  }
+  .nav-open a { display: block; padding: 13px 0; }
+  .nav-open a + a { border-top: 1px solid var(--line); }
+  .search-panel .wrap { width: calc(100% - 24px); }
+  .search-form { gap: 8px; }
+  .search-form .btn { padding: 12px 14px; }
+}
+/* Without JavaScript the menu button cannot open anything, so show the links. */
+@media (max-width: 640px) and (scripting: none) {
+  .header-bar { grid-template-areas: "logo actions" "nav nav"; }
+  .menu-toggle { display: none; }
+  .nav { display: flex; }
+}
+@media (max-width: 480px) {
+  .header-actions {
+    display: grid;
+    grid-template-columns: 44px auto;
+    align-items: center;
+    justify-items: end;
+    gap: 6px;
+  }
+  .search-toggle { grid-row: 1 / 3; }
 }
 @media (max-width: 420px) {
   .logo-link img, .logo-link svg { width: 60.7px; height: 53.3px; }
-  .header-actions { flex-direction: column; align-items: flex-end; gap: 6px; }
 }

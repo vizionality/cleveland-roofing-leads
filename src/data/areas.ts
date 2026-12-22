@@ -57,8 +57,8 @@ export type AreaPage = {
   eyebrow: string;
   h1: string;
   hero: string;
-  /** Heading of the section under the hero. Falls back to h1. */
-  introHeading?: string;
+  /** Heading of the section under the hero. Keep it different from h1. */
+  introHeading: string;
   answerFirst: string;
   image: string;
   imageAlt: string;
@@ -79,6 +79,7 @@ export const areas: AreaPage[] = [
     eyebrow: "City of Cleveland",
     h1: "Roofing requests across Cleveland neighborhoods",
     hero: "Cleveland housing is not one roof type. A request can come from a steep older gable, a brick two-story, or a later ranch on a residential street.",
+    introHeading: "Repair, leak, and storm help for every kind of city house",
     answerFirst:
       "Cleveland homeowners can request roof repair, replacement, leak tracing, storm follow-up, inspections, or gutter help. Include the ZIP code, because housing and access change from one neighborhood to the next.",
     image: "/images/cleveland-carroll.jpg",
@@ -290,6 +291,7 @@ export const areas: AreaPage[] = [
     eyebrow: "Parma, Ohio",
     h1: "Parma roofing requests on suburban streets",
     hero: "Parma is a large south suburb. Many requests come from post-war ranches, Cape Cods, and split-level houses with asphalt roofs.",
+    introHeading: "Aging shingles, simple slopes, and garage roof joints",
     answerFirst:
       "Parma homeowners often ask about aging asphalt shingles, simple roof slopes, and attached-garage or porch roofs. The city is inland from the lakeshore, but it still gets snow, ice, and summer storms.",
     image: "/images/american-suburban.jpg",
@@ -377,6 +379,7 @@ export const areas: AreaPage[] = [
     eyebrow: "Cleveland Heights, Ohio",
     h1: "Cleveland Heights roofs under a mature tree canopy",
     hero: "Cleveland Heights is an inner-ring east suburb with many older houses. Trees, steep roofs, and shaded slopes change how leaks and debris show up.",
+    introHeading: "Leaf debris, flashing, and steep older roofs",
     answerFirst:
       "Cleveland Heights requests often involve older homes, leaf debris in valleys, and flashing on complex roofs. The suburb sits inland from the lakeshore but still sees winter ice and summer storms.",
     image: "/images/house-craftsman.jpg",
@@ -476,6 +479,7 @@ export const areas: AreaPage[] = [
     eyebrow: "Shaker Heights, Ohio",
     h1: "Shaker Heights roofs on larger older houses",
     hero: "Shaker Heights is a planned east suburb with many substantial older homes. Roof shapes vary, and a request should describe the house rather than assume a simple ranch.",
+    introHeading: "Leaks and replacement on roofs with many parts",
     answerFirst:
       "Shaker Heights homeowners often need help with larger, older roofs: multiple planes, chimneys, and mature trees. Replacement questions and leak tracing are both common.",
     image: "/images/modern-house.jpg",
@@ -578,6 +582,7 @@ export const areas: AreaPage[] = [
     eyebrow: "Euclid, Ohio",
     h1: "Euclid roofs on the northeast lakeshore",
     hero: "Euclid is the northeast lakeshore suburb. Older city-like streets and later suburban roofs both take Lake Erie wind, but they fail in different places.",
+    introHeading: "Is it storm damage or ordinary wear?",
     answerFirst:
       "An Euclid request should separate storm damage on an older street from ordinary wear on a later suburban roof. Northeast lake wind and lake-effect snow are the local weather notes.",
     image: "/images/storm-clouds-houses.jpg",
@@ -683,6 +688,7 @@ export const areas: AreaPage[] = [
     eyebrow: "Garfield Heights, Ohio",
     h1: "Garfield Heights roofs south of the city",
     hero: "Garfield Heights sits south of Cleveland. Housing includes older bungalows and later homes, and the suburb is inland from the lakeshore.",
+    introHeading: "Modest older houses still need winter-ready roofs",
     answerFirst:
       "Garfield Heights requests often involve modest older houses, bungalow roofs, and ordinary suburban wear. Snow, ice, and storms still matter even without direct lakeshore exposure.",
     image: "/images/brick-suburban.jpg",
@@ -781,6 +787,7 @@ export const areas: AreaPage[] = [
     eyebrow: "Maple Heights, Ohio",
     h1: "Maple Heights roofs on mid-century streets",
     hero: "Maple Heights is a southeast suburb. Many houses date from the mid-century and post-war years, with asphalt roofs and practical suburban layouts.",
+    introHeading: "Roof age, worn asphalt, and drainage come first",
     answerFirst:
       "Maple Heights requests often come down to roof age, worn asphalt, and drainage. The suburb is inland, so the useful weather notes are snow, ice, storms, and fall leaves rather than lakeshore wind.",
     image: "/images/suburban-dusk.jpg",
@@ -882,6 +889,7 @@ export const areas: AreaPage[] = [
     eyebrow: "South Euclid, Ohio",
     h1: "South Euclid roofs on older east-side streets",
     hero: "South Euclid is an east suburb with many residential streets of older homes. Trees, asphalt roofs, and winter ice are the practical local notes.",
+    introHeading: "Chimney leaks, roof valleys, and leaf-filled gutters",
     answerFirst:
       "South Euclid requests often involve older single-family houses, leaf-filled gutters, and leaks at chimneys or valleys. The suburb is inland from Lake Erie.",
     image: "/images/house-craftsman.jpg",
@@ -974,6 +982,7 @@ export const areas: AreaPage[] = [
     eyebrow: "University Heights, Ohio",
     h1: "University Heights roofs on compact residential lots",
     hero: "University Heights is a small east suburb. Houses sit on compact lots, and many roofs are older residential slopes with limited side access.",
+    introHeading: "Mention side access when you describe the leak",
     answerFirst:
       "University Heights requests often involve older homes on tight lots. Access, shared sight lines with neighbors, and leaks at flashing are practical details to include.",
     image: "/images/house-gables.jpg",
@@ -1076,6 +1085,7 @@ export const areas: AreaPage[] = [
     eyebrow: "Brooklyn, Ohio",
     h1: "Brooklyn, Ohio roofing requests",
     hero: "Brooklyn is a small suburb southwest of Cleveland. This page is for Brooklyn, Ohio. Older houses and ordinary suburban roofs are the local frame.",
+    introHeading: "Start with your Ohio ZIP code",
     answerFirst:
       "Brooklyn, Ohio homeowners can request repair, leak, storm, inspection, or gutter follow-up. Include the Ohio ZIP code so the request is not confused with another Brooklyn.",
     image: "/images/american-suburban.jpg",
@@ -1168,6 +1178,7 @@ export const areas: AreaPage[] = [
     eyebrow: "Parma Heights, Ohio",
     h1: "Parma Heights roofing requests",
     hero: "Parma Heights is a south suburb next to Parma. Housing is largely suburban, and requests often involve asphalt roofs, ranch or split-level houses, and ordinary wear.",
+    introHeading: "A separate city with its own roof requests",
     answerFirst:
       "Parma Heights is a separate city from Parma. Include the ZIP code so the request is not filed under the neighboring suburb. Roof age, leaks, and gutters are common reasons to write in.",
     image: "/images/modern-house.jpg",
@@ -1253,6 +1264,7 @@ export const areas: AreaPage[] = [
     eyebrow: "Fairview Park, Ohio",
     h1: "Fairview Park roofs on the west side",
     hero: "Fairview Park is a west suburb between the inner ring and the farther western communities. Many houses are mid-century homes with asphalt roofs.",
+    introHeading: "Asphalt wear and west-side weather",
     answerFirst:
       "Fairview Park requests often involve mid-century houses, asphalt wear, and west-side weather. The suburb is inland from the lakeshore communities of Lakewood and Rocky River.",
     image: "/images/brick-suburban.jpg",
@@ -1355,6 +1367,7 @@ export const areas: AreaPage[] = [
     eyebrow: "Rocky River, Ohio",
     h1: "Rocky River roofs where the river meets the lake",
     hero: "Rocky River sits on the west shore, where Lake Erie weather meets a river valley and a mix of older streets and later houses.",
+    introHeading: "Which way does the damaged slope face?",
     answerFirst:
       "A Rocky River request should say whether the damaged slope faces the lake, sits toward the river valley, or is a later suburban roof farther inland. Wind-driven rain and lake-effect snow are the local weather notes.",
     image: "/images/storm-clouds-houses.jpg",
@@ -1461,6 +1474,7 @@ export const areas: AreaPage[] = [
     eyebrow: "Westlake, Ohio",
     h1: "Westlake roofs on later suburban streets",
     hero: "Westlake is a west suburb farther from downtown Cleveland. Many houses are later suburban homes, some on larger lots, with asphalt roofs.",
+    introHeading: "Bigger roof areas, everyday wear, and storm damage",
     answerFirst:
       "Westlake requests often involve later suburban roofs, larger roof areas, and ordinary wear or storm damage. The suburb is west of the city and generally inland from the immediate lakeshore.",
     image: "/images/modern-house.jpg",
@@ -1562,6 +1576,7 @@ export const areas: AreaPage[] = [
     eyebrow: "Strongsville, Ohio",
     h1: "Strongsville roofs southwest of Cleveland",
     hero: "Strongsville is a southwest suburb. Much of the housing is later suburban development, with asphalt roofs, subdivisions, and inland weather.",
+    introHeading: "Repair or replace a later suburban roof?",
     answerFirst:
       "Strongsville requests often involve later suburban homes, storm damage, and replacement questions. The city is inland, so lakeshore wind is not the main local frame.",
     image: "/images/suburban-dusk.jpg",

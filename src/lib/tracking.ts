@@ -81,10 +81,8 @@ declare global {
   }
 }
 
-export function pushLeadEvent(detail: Record<string, unknown>) {
+// The event has no details on purpose. Never send lead details to analytics.
+export function pushLeadEvent() {
   window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({
-    event: "generate_lead",
-    ...detail,
-  });
+  window.dataLayer.push({ event: "generate_lead" });
 }

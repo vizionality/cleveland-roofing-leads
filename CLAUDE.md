@@ -82,7 +82,7 @@ The design follows the original landing template: same colors, style, and sectio
 
 - Don't invent reviews, ratings, license numbers, years in business, or a street address.
 - Don't add LocalBusiness markup until there is a real address.
-- Don't invent GTM or GA4 IDs. Leave them blank until the owner supplies them.
+- The GTM container is `GTM-KN54ZDJX`. GA4 runs inside it, so never load the GA4 ID separately or visits are counted twice. Never send lead details to analytics.
 - The phone (216) 500-7400 is real, and an AI assistant answers it. The email hello@example.com is a placeholder. Replace it only with a real address from the owner.
 - The home page has no review section. Add one back only with real reviews from the owner. The review card styles are still in `globals.css`.
 - Each local page has its own copy, FAQs, and structure. Don't turn them into copies of each other, because Google penalizes duplicate content.
@@ -119,7 +119,8 @@ See `.env.example`. Put local values in `.env.local`, which is gitignored.
 | Variable | Purpose |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Defaults to https://clevelandhomeroofing.com |
-| `NEXT_PUBLIC_GTM_ID`, `NEXT_PUBLIC_GA4_ID` | Blank for now. GA4 loads directly only when GTM is not set |
+| `NEXT_PUBLIC_GTM_ID` | `GTM-KN54ZDJX`, set in Vercel for production only. Leave blank locally |
+| `NEXT_PUBLIC_GA4_ID` | Leave blank. GA4 runs inside the GTM container |
 | `BLOB_READ_WRITE_TOKEN`, `BLOB_STORE_ID` | Set by Vercel |
 | `LEADS_EXPORT_SECRET` | Protects the lead export |
 | `LEADS_WEBHOOK_URL` | Optional: forwards each lead to a CRM, Zapier, or Make |
@@ -133,6 +134,6 @@ Remove items as they are finished.
 
 - Replace the placeholder email (waiting on the owner)
 - Add a review section once there are real reviews (waiting on the owner)
-- Add GA4 and GTM (waiting on the IDs). Before turning them on, set GA4 to redact the `q` URL parameter and turn off its site search tracking, so search text is not stored
+- Confirm GA4 redacts the `q` URL parameter and its site search tracking is off, so search text is not stored
 - Verify the site in Google Search Console and Bing Webmaster Tools, and submit the sitemap
 - Review the privacy policy and terms

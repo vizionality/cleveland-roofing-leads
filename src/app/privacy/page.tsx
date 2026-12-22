@@ -45,6 +45,13 @@ export default function PrivacyPage() {
             details. We also store campaign parameters such as UTM values, Google and Meta ad click IDs, referrer, and landing
             page so advertising performance can be measured.
           </p>
+          <h2>Phone calls</h2>
+          <p>
+            An AI assistant answers our phone. Calls may be recorded and transcribed. We save the
+            caller&apos;s phone number and the details they give, such as name, address, ZIP code,
+            email, and roof problem. The assistant asks for permission before details are shared with
+            a contractor. An outside phone service answers the calls and stores the recordings for us.
+          </p>
           <h2>How information is used</h2>
           <p>
             Submissions are used to follow up about roofing requests and may be shared with local
@@ -52,8 +59,10 @@ export default function PrivacyPage() {
           </p>
           <h2>Analytics</h2>
           <p>
-            Google Tag Manager and Google Analytics 4 can be enabled later. Until IDs are added, those
-            scripts are not loaded.
+            We use Google Tag Manager and Google Analytics to see how people find and use this site,
+            including page visits, taps on the phone number, and sent forms. Google Analytics uses
+            cookies. We do not send your name, phone number, email, or request details to Google
+            Analytics.
           </p>
           <h2>Contact</h2>
           <p>

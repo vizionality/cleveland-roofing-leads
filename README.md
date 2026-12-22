@@ -7,7 +7,7 @@ Lead-generation website for Cleveland, Ohio roofing. Homeowners can request repa
 - Next.js App Router
 - Local JSONL lead store for development
 - Optional webhook for production lead delivery
-- Placeholder slots for Google Tag Manager and GA4
+- Google Tag Manager, with GA4 inside the container
 
 ## Run locally
 
@@ -62,26 +62,23 @@ If the page scripts have not loaded, the browser posts the form straight to `/ap
 
 ## Analytics
 
-David will add GA4 (Google Analytics 4) and Google Tag Manager later. Do not invent IDs.
+Google Tag Manager container `GTM-KN54ZDJX` is set as `NEXT_PUBLIC_GTM_ID` in Vercel, for production only. GA4 runs inside that container.
 
-1. Copy `.env.example` to `.env.local` for local testing, or set the variables on the host.
-2. `NEXT_PUBLIC_GTM_ID` loads the GTM head snippet and the noscript body iframe in `src/app/layout.tsx` via `src/components/Analytics.tsx`.
-3. `NEXT_PUBLIC_GA4_ID` loads GA4 only when GTM is not set. If GTM is set, configure GA4 inside the GTM container instead.
-4. Successful form submissions push a `generate_lead` event to `window.dataLayer`.
-
-Leave both IDs blank until real values exist.
+1. Leave `NEXT_PUBLIC_GTM_ID` blank locally, so test visits are not counted. `src/components/Analytics.tsx` loads the container on every page when it is set.
+2. Leave `NEXT_PUBLIC_GA4_ID` blank. It loads GA4 only when GTM is not set.
+3. A successful form submission pushes `{ event: "generate_lead" }` to `window.dataLayer`, with no other details. Never add names, phone numbers, or other lead details.
+4. The container counts `phone_click` from links that start with `tel:`.
 
 ## SEO and GEO
 
-The site publishes unique titles, meta descriptions, canonical URLs, Open Graph tags, a sitemap, and JSON-LD for the organization, website, services, articles, breadcrumbs, and FAQs. `/llms.txt` summarizes the site for AI answer engines. The placeholder phone and email are left out of the structured data until real ones are set in `src/config/site.ts`.
+The site publishes unique titles, meta descriptions, canonical URLs, Open Graph tags, a sitemap, and JSON-LD for the organization, website, services, articles, breadcrumbs, and FAQs. `/llms.txt` summarizes the site for AI answer engines. The placeholder email is left out of the structured data until a real one is set in `src/config/site.ts`.
 
 Canonical tags, the sitemap, robots.txt, and llms.txt default to `https://clevelandhomeroofing.com`. Set `NEXT_PUBLIC_SITE_URL` only if the live site uses a different host.
 
 ## What David needs to supply
 
-- Live phone number and email in `src/config/site.ts`
+- Live email in `src/config/site.ts`
 - Real reviews, if you want a review section on the home page (the placeholder cards were removed)
-- `NEXT_PUBLIC_GTM_ID` and/or `NEXT_PUBLIC_GA4_ID`
 - `LEADS_WEBHOOK_URL` or another persistent lead destination
 - Final privacy policy and terms review
 - Confirm the live host is `https://clevelandhomeroofing.com`, or set `NEXT_PUBLIC_SITE_URL` if it differs

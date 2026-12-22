@@ -13,7 +13,13 @@ export const leadFieldLimits = {
   utmCampaign: 120,
   utmTerm: 120,
   utmContent: 120,
-  gclid: 200,
+  gclid: 300,
+  gbraid: 200,
+  wbraid: 200,
+  fbclid: 500,
   referrer: 400,
   landingPage: 400,
 } as const;
+
+// Hidden from people. Named so browser autofill does not fill it in.
+export const HONEYPOT_FIELD = "hp_check";

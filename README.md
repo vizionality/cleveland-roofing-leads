@@ -46,7 +46,9 @@ Each valid form POST to `/api/leads` is validated and saved.
 
 To read saved Blob leads, set `LEADS_EXPORT_SECRET` and call `GET /api/leads/export` with `Authorization: Bearer <secret>`. The response is JSON. Pass `cursor` from the previous response while `hasMore` is true. You can also list the private `leads/` prefix in the Vercel Blob dashboard. Do not put the export secret in client code.
 
-Payload fields include name, phone, ZIP, email, issue, details, source page, UTM parameters, gclid, referrer, and landing page.
+Payload fields include name, phone, ZIP, email, issue, details, source page, UTM parameters, Google click IDs (gclid, gbraid, wbraid), the Meta click ID (fbclid), referrer, and landing page.
+
+If the page scripts have not loaded, the browser posts the form straight to `/api/leads` and the visitor lands on `/request/sent` or `/request/problem`. Those two pages are not indexed.
 
 ## Analytics
 

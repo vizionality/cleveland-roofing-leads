@@ -1,9 +1,9 @@
 "use client";
 
-import { FormEvent, useMemo, useState } from "react";
+import { FormEvent, useState } from "react";
 import { site } from "@/config/site";
-import { leadFieldLimits } from "@/lib/leadLimits";
-import { getTracking, pushLeadEvent } from "@/lib/tracking";
+import { HONEYPOT_FIELD, leadFieldLimits } from "@/lib/leadLimits";
+import { captureTracking, pushLeadEvent } from "@/lib/tracking";
 
 type Props = {
   source: string;
@@ -36,44 +36,41 @@ export function LeadForm({
 }: Props) {
   const [status, setStatus] = useState<"idle" | "submitting" | "done">("idle");
   const [error, setError] = useState("");
-  const [form, setForm] = useState({
-    name: "",
-    phone: "",
-    zip: "",
-    email: "",
-    issue: defaultIssue,
-    details: "",
-    company: "",
-  });
 
-  const phoneOk = useMemo(() => digits(form.phone).length === 10, [form.phone]);
-
-  function update(name: string, value: string) {
-    setForm((prev) => ({ ...prev, [name]: value }));
-  }
-
-  async function onSubmit(event: FormEvent) {
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (form.name.trim().length < 2) {
+    // Read the fields themselves, so anything typed before the page finished loading counts.
+    const data = new FormData(event.currentTarget);
+    const field = (key: string) => String(data.get(key) ?? "").replace(/\r\n/g, "\n").trim();
+    const form = {
+      name: field("name"),
+      phone: field("phone"),
+      zip: field("zip"),
+      email: field("email"),
+      issue: field("issue"),
+      details: field("details"),
+      company: field(HONEYPOT_FIELD),
+    };
+    if (form.name.length < 2) {
       setError("Please enter your full name.");
       return;
     }
     if (
-      form.name.trim().length > leadFieldLimits.name ||
-      form.phone.trim().length > leadFieldLimits.phone ||
-      form.zip.trim().length > leadFieldLimits.zip ||
-      form.email.trim().length > leadFieldLimits.email ||
-      form.issue.trim().length > leadFieldLimits.issue ||
-      form.details.trim().length > leadFieldLimits.details
+      form.name.length > leadFieldLimits.name ||
+      form.phone.length > leadFieldLimits.phone ||
+      form.zip.length > leadFieldLimits.zip ||
+      form.email.length > leadFieldLimits.email ||
+      form.issue.length > leadFieldLimits.issue ||
+      form.details.length > leadFieldLimits.details
     ) {
       setError("One of the form fields is too long.");
       return;
     }
-    if (!phoneOk) {
+    if (digits(form.phone).length !== 10) {
       setError("Please enter a 10-digit phone number.");
       return;
     }
-    if (!/^\d{5}$/.test(form.zip.trim())) {
+    if (!/^\d{5}$/.test(form.zip)) {
       setError("Please enter a 5-digit ZIP code.");
       return;
     }
@@ -87,7 +84,7 @@ export function LeadForm({
     }
     setError("");
     setStatus("submitting");
-    const tracking = getTracking();
+    const tracking = captureTracking();
     try {
       const response = await fetch("/api/leads", {
         method: "POST",
@@ -99,9 +96,9 @@ export function LeadForm({
           ...tracking,
         }),
       });
-      const data = (await response.json()) as { ok?: boolean; error?: string };
-      if (!response.ok || !data.ok) {
-        throw new Error(data.error || "Could not send your request.");
+      const result = (await response.json()) as { ok?: boolean; error?: string };
+      if (!response.ok || !result.ok) {
+        throw new Error(result.error || "Could not send your request.");
       }
       pushLeadEvent({
         form_source: source,
@@ -129,7 +126,18 @@ export function LeadForm({
   }
 
   return (
-    <form className="form-card" onSubmit={onSubmit} noValidate>
+    // Without JavaScript, the browser checks the fields and posts straight to the API.
+    <form
+      className="form-card"
+      method="post"
+      action="/api/leads"
+      encType="multipart/form-data"
+      onSubmit={onSubmit}
+      ref={(element) => {
+        if (element) element.noValidate = true;
+      }}
+    >
+      <input type="hidden" name="source" value={source} />
       <h2>{heading}</h2>
       <p className="sub">{subheading}</p>
       {error ? <p className="form-error">{error}</p> : null}
@@ -137,11 +145,10 @@ export function LeadForm({
         <label>
           Company
           <input
+            name={HONEYPOT_FIELD}
             tabIndex={-1}
             autoComplete="off"
             maxLength={leadFieldLimits.company}
-            value={form.company}
-            onChange={(e) => update("company", e.target.value)}
           />
         </label>
       </div>
@@ -150,10 +157,10 @@ export function LeadForm({
         <input
           id={`${source}-name`}
           name="name"
+          required
+          minLength={2}
           autoComplete="name"
           maxLength={leadFieldLimits.name}
-          value={form.name}
-          onChange={(e) => update("name", e.target.value)}
         />
       </div>
       <div className="row-2">
@@ -162,11 +169,12 @@ export function LeadForm({
           <input
             id={`${source}-phone`}
             name="phone"
+            required
+            pattern="[^0-9]*([0-9][^0-9]*){10}"
+            title="10-digit phone number"
             autoComplete="tel"
             inputMode="tel"
             maxLength={leadFieldLimits.phone}
-            value={form.phone}
-            onChange={(e) => update("phone", e.target.value)}
           />
         </div>
         <div className="field">
@@ -174,12 +182,13 @@ export function LeadForm({
           <input
             id={`${source}-zip`}
             name="zip"
+            required
+            pattern="[0-9]{5}"
+            title="5-digit ZIP code"
             autoComplete="postal-code"
             inputMode="numeric"
             maxLength={leadFieldLimits.zip}
             placeholder="44113"
-            value={form.zip}
-            onChange={(e) => update("zip", e.target.value)}
           />
         </div>
       </div>
@@ -187,8 +196,9 @@ export function LeadForm({
         <label htmlFor={`${source}-issue`}>What&apos;s happening?</label>
         <select
           id={`${source}-issue`}
-          value={form.issue}
-          onChange={(e) => update("issue", e.target.value)}
+          name="issue"
+          required
+          defaultValue={defaultIssue}
         >
           <option value="">e.g. Leak in the upstairs ceiling after rain</option>
           {issues.map((issue) => (
@@ -206,8 +216,6 @@ export function LeadForm({
           type="email"
           autoComplete="email"
           maxLength={leadFieldLimits.email}
-          value={form.email}
-          onChange={(e) => update("email", e.target.value)}
         />
       </div>
       <div className="field">
@@ -217,8 +225,6 @@ export function LeadForm({
           name="details"
           rows={3}
           maxLength={leadFieldLimits.details}
-          value={form.details}
-          onChange={(e) => update("details", e.target.value)}
         />
       </div>
       <button className="btn btn-primary btn-block" type="submit" disabled={status === "submitting"}>

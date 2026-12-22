@@ -60,14 +60,14 @@ Leave both IDs blank until real values exist.
 
 ## SEO and GEO
 
-The site publishes unique titles, meta descriptions, canonical URLs, Open Graph tags, a sitemap, and JSON-LD for the organization, website, services, articles, breadcrumbs, and FAQs. `/llms.txt` summarizes the site for AI answer engines. Placeholder phone, email, and reviews are labeled as placeholders and are not marked up as ratings.
+The site publishes unique titles, meta descriptions, canonical URLs, Open Graph tags, a sitemap, and JSON-LD for the organization, website, services, articles, breadcrumbs, and FAQs. `/llms.txt` summarizes the site for AI answer engines. The placeholder phone and email are left out of the structured data until real ones are set in `src/config/site.ts`.
 
 Canonical tags, the sitemap, robots.txt, and llms.txt default to `https://clevelandhomeroofing.com`. Set `NEXT_PUBLIC_SITE_URL` only if the live site uses a different host.
 
 ## What David needs to supply
 
 - Live phone number and email in `src/config/site.ts`
-- Real reviews to replace the placeholder cards
+- Real reviews, if you want a review section on the home page (the placeholder cards were removed)
 - `NEXT_PUBLIC_GTM_ID` and/or `NEXT_PUBLIC_GA4_ID`
 - `LEADS_WEBHOOK_URL` or another persistent lead destination
 - Final privacy policy and terms review

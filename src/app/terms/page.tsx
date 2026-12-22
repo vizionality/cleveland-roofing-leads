@@ -50,7 +50,7 @@ export default function TermsPage() {
           </p>
           <h2>Placeholder content</h2>
           <p>
-            Reviews, phone numbers, and email addresses on this site are placeholders until real
+            Phone numbers and email addresses on this site are placeholders until real
             details are supplied.
           </p>
           <h2>Contact</h2>

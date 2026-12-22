@@ -79,7 +79,8 @@ The design follows the original landing template: same colors, style, and sectio
 - Don't invent reviews, ratings, license numbers, years in business, or a street address.
 - Don't add LocalBusiness markup until there is a real address.
 - Don't invent GTM or GA4 IDs. Leave them blank until the owner supplies them.
-- The phone (216) 555-0148, the email hello@example.com, and the review cards are placeholders. Replace them only with real details from the owner.
+- The phone (216) 555-0148 and the email hello@example.com are placeholders. Replace them only with real details from the owner.
+- The home page has no review section. Add one back only with real reviews from the owner. The review card styles are still in `globals.css`.
 - Each local page has its own copy, FAQs, and structure. Don't turn them into copies of each other, because Google penalizes duplicate content.
 
 ## SEO and GEO
@@ -115,7 +116,8 @@ See `.env.example`. Put local values in `.env.local`, which is gitignored.
 
 Remove items as they are finished.
 
-- Replace the placeholder phone, email, and reviews (waiting on the owner)
+- Replace the placeholder phone and email (waiting on the owner)
+- Add a review section once there are real reviews (waiting on the owner)
 - Add GA4 and GTM (waiting on the IDs)
 - Verify the site in Google Search Console and Bing Webmaster Tools, and submit the sitemap
 - Review the privacy policy and terms

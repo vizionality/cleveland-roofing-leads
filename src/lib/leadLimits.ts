@@ -23,3 +23,8 @@ export const leadFieldLimits = {
 
 // Hidden from people. Named so browser autofill does not fill it in.
 export const HONEYPOT_FIELD = "hp_check";
+
+// Ten digits, with or without the US country code: 216..., 1 216..., or +1 216...
+export function isPhoneNumber(value: string) {
+  return /^1?\d{10}$/.test(value.replace(/\D/g, ""));
+}

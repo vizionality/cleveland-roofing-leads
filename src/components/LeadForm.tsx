@@ -2,7 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { site } from "@/config/site";
-import { HONEYPOT_FIELD, leadFieldLimits } from "@/lib/leadLimits";
+import { HONEYPOT_FIELD, isPhoneNumber, leadFieldLimits } from "@/lib/leadLimits";
 import { captureTracking, pushLeadEvent } from "@/lib/tracking";
 
 type Props = {
@@ -22,10 +22,6 @@ const issues = [
   "Gutter problem",
   "Something else",
 ];
-
-function digits(value: string) {
-  return value.replace(/\D/g, "");
-}
 
 export function LeadForm({
   source,
@@ -66,7 +62,7 @@ export function LeadForm({
       setError("One of the form fields is too long.");
       return;
     }
-    if (digits(form.phone).length !== 10) {
+    if (!isPhoneNumber(form.phone)) {
       setError("Please enter a 10-digit phone number.");
       return;
     }
@@ -170,7 +166,7 @@ export function LeadForm({
             id={`${source}-phone`}
             name="phone"
             required
-            pattern="[^0-9]*([0-9][^0-9]*){10}"
+            pattern="[^0-9]*(1[^0-9]*)?([0-9][^0-9]*){10}"
             title="10-digit phone number"
             autoComplete="tel"
             inputMode="tel"

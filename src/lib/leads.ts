@@ -3,7 +3,7 @@ import path from "node:path";
 import { sql } from "@/lib/db";
 import { blobStoreConfigured, saveLeadToBlob } from "@/lib/leadBlob";
 import { leadEmailConfig, leadEmailPayload, type LeadEmailConfig } from "@/lib/leadEmail";
-import { leadFieldLimits } from "@/lib/leadLimits";
+import { isPhoneNumber, leadFieldLimits } from "@/lib/leadLimits";
 
 export { leadFieldLimits };
 
@@ -241,7 +241,7 @@ export function validateLeadInput(body: Record<string, unknown>) {
 
   if (company) return { error: "Rejected" };
   if (name.length < 2) return { error: "Please enter your full name." };
-  if (phone.replace(/\D/g, "").length !== 10) return { error: "Please enter a 10-digit phone number." };
+  if (!isPhoneNumber(phone)) return { error: "Please enter a 10-digit phone number." };
   if (!/^\d{5}$/.test(zip)) return { error: "Please enter a 5-digit ZIP code." };
   if (!issue) return { error: "Please tell us what is happening." };
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {

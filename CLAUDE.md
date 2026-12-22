@@ -92,8 +92,9 @@ The design follows the original landing template: same colors, style, and sectio
 
 ## Leads
 
-- Forms POST to `/api/leads`: name, phone, ZIP, email, issue, details, source page, UTM parameters, gclid, referrer, and landing page.
-- Limits: name 80, phone 20, ZIP 5, email 120, issue 80, details 1000. Requests over 4096 bytes are rejected. The form and the API share `src/lib/leadLimits.ts`.
+- Forms POST to `/api/leads`: name, phone, ZIP, email, issue, details, source page, UTM parameters, Google click IDs (gclid, gbraid, wbraid), the Meta click ID (fbclid), referrer, and landing page.
+- Limits: name 80, phone 20, ZIP 5, email 120, issue 80, details 1000. Requests over 8192 bytes are rejected. Tracking values that are too long are shortened, never rejected. The form and the API share `src/lib/leadLimits.ts`.
+- The form must also work without JavaScript: it posts to the same API, then shows `/request/sent` or `/request/problem` (both noindex, and left out of the sitemap).
 - **On Vercel:** each lead is a private JSON object under `leads/` in the private Blob store `cleveland-home-roofing-leads`. The form must report success only after the lead is saved durably.
 - **Locally:** leads go to `data/leads.jsonl` and a local database in `.pglite/`. Both are gitignored.
 - **Reading saved leads:** `GET /api/leads/export` with `Authorization: Bearer <LEADS_EXPORT_SECRET>`. Ask the owner for the secret if you need it. Never commit it or use it in client code.

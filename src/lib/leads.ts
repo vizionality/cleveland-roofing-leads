@@ -24,6 +24,9 @@ export type LeadRecord = {
   utmTerm: string;
   utmContent: string;
   gclid: string;
+  gbraid: string;
+  wbraid: string;
+  fbclid: string;
   referrer: string;
   landingPage: string;
 };
@@ -45,10 +48,12 @@ class DatabaseLeadStore implements LeadStore {
     await sql(
       `insert into leads (
         id, created_at, name, phone, zip, email, issue, details, source, page,
-        utm_source, utm_medium, utm_campaign, utm_term, utm_content, gclid, referrer, landing_page
+        utm_source, utm_medium, utm_campaign, utm_term, utm_content, gclid, referrer, landing_page,
+        gbraid, wbraid, fbclid
       ) values (
         $1, $2, $3, $4, $5, $6, $7, $8, $9, $10,
-        $11, $12, $13, $14, $15, $16, $17, $18
+        $11, $12, $13, $14, $15, $16, $17, $18,
+        $19, $20, $21
       )`,
       [
         lead.id,
@@ -69,6 +74,9 @@ class DatabaseLeadStore implements LeadStore {
         lead.gclid,
         lead.referrer,
         lead.landingPage,
+        lead.gbraid,
+        lead.wbraid,
+        lead.fbclid,
       ],
     );
   }
@@ -190,6 +198,11 @@ function readField(body: Record<string, unknown>, key: keyof typeof leadFieldLim
   return { value };
 }
 
+// Tracking values are shortened, not rejected, so a long ad link never costs a lead.
+function readTracking(body: Record<string, unknown>, key: keyof typeof leadFieldLimits) {
+  return { value: String(body[key] ?? "").trim().slice(0, leadFieldLimits[key]) };
+}
+
 export function validateLeadInput(body: Record<string, unknown>) {
   const fields = {
     name: readField(body, "name"),
@@ -200,15 +213,18 @@ export function validateLeadInput(body: Record<string, unknown>) {
     details: readField(body, "details"),
     company: readField(body, "company"),
     source: readField(body, "source", "unknown"),
-    page: readField(body, "page"),
-    utmSource: readField(body, "utmSource"),
-    utmMedium: readField(body, "utmMedium"),
-    utmCampaign: readField(body, "utmCampaign"),
-    utmTerm: readField(body, "utmTerm"),
-    utmContent: readField(body, "utmContent"),
-    gclid: readField(body, "gclid"),
-    referrer: readField(body, "referrer"),
-    landingPage: readField(body, "landingPage"),
+    page: readTracking(body, "page"),
+    utmSource: readTracking(body, "utmSource"),
+    utmMedium: readTracking(body, "utmMedium"),
+    utmCampaign: readTracking(body, "utmCampaign"),
+    utmTerm: readTracking(body, "utmTerm"),
+    utmContent: readTracking(body, "utmContent"),
+    gclid: readTracking(body, "gclid"),
+    gbraid: readTracking(body, "gbraid"),
+    wbraid: readTracking(body, "wbraid"),
+    fbclid: readTracking(body, "fbclid"),
+    referrer: readTracking(body, "referrer"),
+    landingPage: readTracking(body, "landingPage"),
   };
 
   for (const field of Object.values(fields)) {
@@ -248,6 +264,9 @@ export function validateLeadInput(body: Record<string, unknown>) {
       utmTerm: fields.utmTerm.value ?? "",
       utmContent: fields.utmContent.value ?? "",
       gclid: fields.gclid.value ?? "",
+      gbraid: fields.gbraid.value ?? "",
+      wbraid: fields.wbraid.value ?? "",
+      fbclid: fields.fbclid.value ?? "",
       referrer: fields.referrer.value ?? "",
       landingPage: fields.landingPage.value ?? "",
     },

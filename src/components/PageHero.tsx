@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
 import { LeadForm } from "@/components/LeadForm";
@@ -11,6 +12,7 @@ export function PageHero({
   defaultIssue,
   secondaryHref = "/services",
   secondaryLabel = "View Services",
+  card,
 }: {
   crumbs: Crumb[];
   eyebrow: string;
@@ -20,6 +22,8 @@ export function PageHero({
   defaultIssue?: string;
   secondaryHref?: string;
   secondaryLabel?: string;
+  /** Shown in place of the request form. */
+  card?: ReactNode;
 }) {
   return (
     <section className="hero-shell">
@@ -31,16 +35,18 @@ export function PageHero({
             <h1>{title}</h1>
             <p className="lead">{lead}</p>
             <div className="hero-actions">
-              <a className="btn btn-primary" href="#request">
-                Request Service
-              </a>
+              {card ? null : (
+                <a className="btn btn-primary" href="#request">
+                  Request Service
+                </a>
+              )}
               <Link className="btn btn-dark" href={secondaryHref}>
                 {secondaryLabel}
               </Link>
             </div>
           </div>
           <div id="request">
-            <LeadForm source={source} defaultIssue={defaultIssue} />
+            {card ?? <LeadForm source={source} defaultIssue={defaultIssue} />}
           </div>
         </div>
       </div>

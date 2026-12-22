@@ -41,7 +41,7 @@ export default function PrivacyPage() {
           <h2>Information we collect</h2>
           <p>
             Lead forms collect name, phone, ZIP code, service need, optional email, and optional
-            details. We also store campaign parameters such as UTM values, gclid, referrer, and landing
+            details. We also store campaign parameters such as UTM values, Google and Meta ad click IDs, referrer, and landing
             page so advertising performance can be measured.
           </p>
           <h2>How information is used</h2>

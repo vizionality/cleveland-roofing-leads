@@ -1,67 +1,66 @@
-export type TrackingPayload = {
-  utmSource: string;
-  utmMedium: string;
-  utmCampaign: string;
-  utmTerm: string;
-  utmContent: string;
-  gclid: string;
+import { leadFieldLimits } from "@/lib/leadLimits";
+
+// Query parameters saved with each lead. gclid, gbraid, and wbraid come from
+// Google Ads, and fbclid comes from Meta (Facebook and Instagram).
+const AD_PARAMS = {
+  utmSource: "utm_source",
+  utmMedium: "utm_medium",
+  utmCampaign: "utm_campaign",
+  utmTerm: "utm_term",
+  utmContent: "utm_content",
+  gclid: "gclid",
+  gbraid: "gbraid",
+  wbraid: "wbraid",
+  fbclid: "fbclid",
+} as const;
+
+type AdParams = Record<keyof typeof AD_PARAMS, string>;
+
+export type TrackingPayload = AdParams & {
   referrer: string;
   landingPage: string;
 };
 
 const STORAGE_KEY = "crp_tracking";
 
-function readParams(): TrackingPayload {
-  const params = new URLSearchParams(window.location.search);
+export function readAdParams(params: URLSearchParams): AdParams {
+  const entries = Object.entries(AD_PARAMS).map(([key, param]) => [
+    key,
+    (params.get(param) ?? "").trim().slice(0, leadFieldLimits[key as keyof AdParams]),
+  ]);
+  return Object.fromEntries(entries) as AdParams;
+}
+
+function readVisit(): TrackingPayload {
   return {
-    utmSource: params.get("utm_source") ?? "",
-    utmMedium: params.get("utm_medium") ?? "",
-    utmCampaign: params.get("utm_campaign") ?? "",
-    utmTerm: params.get("utm_term") ?? "",
-    utmContent: params.get("utm_content") ?? "",
-    gclid: params.get("gclid") ?? "",
-    referrer: document.referrer || "",
-    landingPage: window.location.href,
+    ...readAdParams(new URLSearchParams(window.location.search)),
+    referrer: document.referrer.slice(0, leadFieldLimits.referrer),
+    landingPage: window.location.href.slice(0, leadFieldLimits.landingPage),
   };
 }
 
-export function captureTracking(): TrackingPayload {
-  const incoming = readParams();
-  const existingRaw = sessionStorage.getItem(STORAGE_KEY);
-  if (existingRaw) {
-    const existing = JSON.parse(existingRaw) as TrackingPayload;
-    const merged: TrackingPayload = {
-      ...existing,
-      utmSource: incoming.utmSource || existing.utmSource,
-      utmMedium: incoming.utmMedium || existing.utmMedium,
-      utmCampaign: incoming.utmCampaign || existing.utmCampaign,
-      utmTerm: incoming.utmTerm || existing.utmTerm,
-      utmContent: incoming.utmContent || existing.utmContent,
-      gclid: incoming.gclid || existing.gclid,
-    };
-    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
-    return merged;
+// Some browsers block storage, including some in-app ones. Tracking must never stop a lead.
+function readStored(): Partial<TrackingPayload> | undefined {
+  try {
+    const raw = sessionStorage.getItem(STORAGE_KEY);
+    return raw ? (JSON.parse(raw) as Partial<TrackingPayload>) : undefined;
+  } catch {
+    return undefined;
   }
-  sessionStorage.setItem(STORAGE_KEY, JSON.stringify(incoming));
-  return incoming;
 }
 
-export function getTracking(): TrackingPayload {
-  if (typeof window === "undefined") {
-    return {
-      utmSource: "",
-      utmMedium: "",
-      utmCampaign: "",
-      utmTerm: "",
-      utmContent: "",
-      gclid: "",
-      referrer: "",
-      landingPage: "",
-    };
+export function captureTracking(): TrackingPayload {
+  const visit = readVisit();
+  const stored = readStored();
+  const fromAd = Object.keys(AD_PARAMS).some((key) => visit[key as keyof AdParams]);
+  // A new ad click replaces the earlier one as a whole, so two campaigns never mix.
+  if (stored && !fromAd) return { ...visit, ...stored };
+  try {
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(visit));
+  } catch {
+    // Storage is blocked. The current page's values are still returned.
   }
-  const raw = sessionStorage.getItem(STORAGE_KEY);
-  if (raw) return JSON.parse(raw) as TrackingPayload;
-  return captureTracking();
+  return visit;
 }
 
 declare global {

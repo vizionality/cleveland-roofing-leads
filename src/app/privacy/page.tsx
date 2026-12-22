@@ -1,17 +1,35 @@
 import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { JsonLd } from "@/components/JsonLd";
 import { site } from "@/config/site";
+import { breadcrumbSchema, graph } from "@/lib/schema";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Privacy Policy" };
+export const metadata: Metadata = pageMetadata({
+  title: "Privacy Policy",
+  description:
+    "Placeholder privacy policy for Cleveland Roofing Pros, covering lead-form details, campaign parameters, and analytics placeholders.",
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (
     <section className="section">
+      <JsonLd
+        data={graph([
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Privacy Policy", path: "/privacy" },
+          ]),
+        ])}
+      />
       <div className="narrow prose">
+        <Breadcrumbs items={[{ href: "/", label: "Home" }, { href: "/privacy", label: "Privacy Policy" }]} />
         <p className="eyebrow">Legal</p>
         <h1>Privacy Policy</h1>
-        <p>
-          This placeholder policy describes how {site.name} handles information submitted through
-          this website. Update it with counsel before launch.
+        <p className="answer-first">
+          This placeholder policy explains what {site.name} collects when a homeowner sends a
+          roofing request. Update it with counsel before launch.
         </p>
         <h2>Information we collect</h2>
         <p>

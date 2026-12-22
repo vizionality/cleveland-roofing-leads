@@ -55,6 +55,12 @@ David will add GA4 (Google Analytics 4) and Google Tag Manager later. Do not inv
 
 Leave both IDs blank until real values exist.
 
+## SEO and GEO
+
+The site publishes unique titles, meta descriptions, canonical URLs, Open Graph tags, a sitemap, and JSON-LD for the organization, website, services, articles, breadcrumbs, and FAQs. `/llms.txt` summarizes the site for AI answer engines. Placeholder phone, email, and reviews are labeled as placeholders and are not marked up as ratings.
+
+Set `NEXT_PUBLIC_SITE_URL` to the real production domain before launch. Canonical tags, the sitemap, robots.txt, and llms.txt use that value.
+
 ## What David needs to supply
 
 - Live phone number and email in `src/config/site.ts`
@@ -62,7 +68,9 @@ Leave both IDs blank until real values exist.
 - `NEXT_PUBLIC_GTM_ID` and/or `NEXT_PUBLIC_GA4_ID`
 - `LEADS_WEBHOOK_URL` or another persistent lead destination
 - Final privacy policy and terms review
-- Production domain for sitemap URLs in `src/app/sitemap.ts`
+- Production domain in `NEXT_PUBLIC_SITE_URL`
+- Google Search Console and Bing Webmaster Tools verification after the domain is live
+- A real street address only if the business wants LocalBusiness markup; none is invented here
 
 ## Images
 

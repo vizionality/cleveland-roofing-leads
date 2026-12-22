@@ -1,36 +1,24 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { CtaBanner } from "@/components/CtaBanner";
 import { SiteImage } from "@/components/SiteImage";
 import { Faq } from "@/components/Faq";
+import { JsonLd } from "@/components/JsonLd";
 import { LeadForm } from "@/components/LeadForm";
 import { site } from "@/config/site";
+import { homeFaqs } from "@/data/faqs";
+import { faqSchema, graph } from "@/lib/schema";
+import { pageMetadata } from "@/lib/seo";
 
-const faqs = [
-  {
-    q: "What is included when I request roofing help?",
-    a: "You share your name, phone, ZIP, and what is happening. A local follow-up can discuss repair, replacement, leak, storm, inspection, or gutter needs. Sending the form does not hire a contractor.",
-  },
-  {
-    q: "How do I know if I need a repair or a replacement?",
-    a: "Isolated missing shingles or a single flashing leak can often be repaired. Widespread curling, repeated leaks, or a roof near the end of its life may point to replacement. An inspection is the practical way to tell.",
-  },
-  {
-    q: "Do you help after storms and ice dams?",
-    a: "Yes. Use the form for wind damage, hail, ceiling stains, and ice-dam leaks. Stay off the roof if it is wet or icy.",
-  },
-  {
-    q: "Which Cleveland-area communities can request service?",
-    a: "The site is built for Cleveland and nearby communities such as Lakewood, Parma, Cleveland Heights, Shaker Heights, Euclid, and other Greater Cleveland ZIPs.",
-  },
-  {
-    q: "How do I request a free estimate?",
-    a: "Fill out the form on this page or call the placeholder number. Include your ZIP code so the request can be matched locally.",
-  },
-  {
-    q: "Is there any obligation after I request a quote?",
-    a: "No. Requesting a callback does not obligate you to hire a contractor or accept a proposal.",
-  },
-];
+export const metadata: Metadata = pageMetadata({
+  title: "Cleveland Roof Repair and Replacement | Cleveland Roofing Pros",
+  description:
+    "Request roof repair, replacement, leak, storm, inspection, and gutter help for Cleveland homes. Clear answers on ice dams, repair versus replacement, and local follow-up.",
+  path: "/",
+  absoluteTitle: true,
+  image: "/images/cleveland-carroll.jpg",
+  imageAlt: "Brick house with a pitched roof in Cleveland",
+});
 
 export default function HomePage() {
   return (
@@ -73,10 +61,12 @@ export default function HomePage() {
             <p className="eyebrow">About Cleveland Roofing Pros</p>
             <h2>Roof Repair and Replacement Help From a Local Request Desk.</h2>
               <p className="muted">
-              Cleveland Roofing Pros helps homeowners in Cleveland and nearby suburbs request
-              roofing follow-up. Share what is happening with your roof, and a local contractor can
-              follow up about repair, replacement, leak tracing, storm damage, inspections, or
-              gutters.
+              Cleveland Roofing Pros is a request desk for homeowners in Cleveland and nearby
+              suburbs. Share what is happening with your roof, and a local contractor can follow up
+              about <Link href="/services/roof-repair">repair</Link>,{" "}
+              <Link href="/services/roof-replacement">replacement</Link>, leak tracing,{" "}
+              <Link href="/services/storm-damage">storm damage</Link>, inspections, or gutters.
+              See the <Link href="/service-area">service area</Link> for nearby communities.
             </p>
           </div>
           <div className="red-card">
@@ -244,11 +234,12 @@ export default function HomePage() {
           <div>
             <p className="eyebrow">Frequently asked questions</p>
             <h2>Roofing Questions</h2>
-            <p className="muted">Find answers to common questions about roof repair and replacement requests in Cleveland.</p>
+            <p className="muted">Direct answers about roof repair, replacement, storms, ice dams, and estimate requests in Cleveland.</p>
           </div>
-          <Faq items={faqs} />
+          <Faq items={homeFaqs} />
         </div>
       </section>
+      <JsonLd data={graph([faqSchema(homeFaqs)])} />
 
       <CtaBanner />
     </>

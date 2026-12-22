@@ -1,13 +1,26 @@
 import type { MetadataRoute } from "next";
 import { posts } from "@/data/posts";
 import { services } from "@/data/services";
+import { absoluteUrl } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = "https://example.com";
-  const staticRoutes = ["", "/services", "/service-area", "/about", "/contact", "/blog", "/privacy", "/terms"];
+  const staticRoutes = ["/", "/services", "/service-area", "/about", "/contact", "/blog", "/privacy", "/terms"];
   return [
-    ...staticRoutes.map((route) => ({ url: `${base}${route || "/"}` })),
-    ...services.map((service) => ({ url: `${base}/services/${service.slug}` })),
-    ...posts.map((post) => ({ url: `${base}/blog/${post.slug}` })),
+    ...staticRoutes.map((route) => ({
+      url: absoluteUrl(route),
+      changeFrequency: route === "/" ? ("weekly" as const) : ("monthly" as const),
+      priority: route === "/" ? 1 : 0.7,
+    })),
+    ...services.map((service) => ({
+      url: absoluteUrl(`/services/${service.slug}`),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+    ...posts.map((post) => ({
+      url: absoluteUrl(`/blog/${post.slug}`),
+      lastModified: post.date,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
   ];
 }

@@ -3,8 +3,11 @@ import { Montserrat } from "next/font/google";
 import { AnalyticsBody, AnalyticsHead } from "@/components/Analytics";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { JsonLd } from "@/components/JsonLd";
 import { TrackingCapture } from "@/components/TrackingCapture";
 import { site } from "@/config/site";
+import { graph, organizationSchema, websiteSchema } from "@/lib/schema";
+import { getSiteUrl } from "@/lib/seo";
 import "./globals.css";
 
 const montserrat = Montserrat({
@@ -14,12 +17,25 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(getSiteUrl()),
   title: {
-    default: `${site.name} | Cleveland Roof Repair and Replacement`,
+    default: `Cleveland Roof Repair and Replacement | ${site.name}`,
     template: `%s | ${site.name}`,
   },
   description:
-    "Request roof repair, replacement, leak, storm damage, inspection, and gutter help for homes in Cleveland, Ohio.",
+    "Request roof repair, replacement, leak, storm damage, inspection, and gutter help for homes in Cleveland, Ohio and nearby suburbs.",
+  applicationName: site.name,
+  openGraph: {
+    siteName: site.name,
+    locale: "en_US",
+    type: "website",
+    images: [{ url: "/logo.png", alt: `${site.name} logo` }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/logo.png"],
+  },
+  robots: { index: true, follow: true },
   icons: {
     icon: [
       { url: "/favicon.ico" },
@@ -33,6 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body className={montserrat.variable}>
+        <JsonLd data={graph([organizationSchema(), websiteSchema()])} />
         <AnalyticsHead />
         <AnalyticsBody />
         <a className="skip-link" href="#main">

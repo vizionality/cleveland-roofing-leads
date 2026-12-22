@@ -87,11 +87,11 @@ button, input, textarea, select { font: inherit; }
   opacity: 0.034;
 }
 .hero::before {
-  width: 121.6%;
+  width: 152%;
   aspect-ratio: 2005 / 835;
   height: auto;
-  left: -24.8%;
-  top: -31.6%;
+  left: -40%;
+  top: -46%;
 }
 .hero > *,
 .page-hero > *,
@@ -393,11 +393,11 @@ button, input, textarea, select { font: inherit; }
   padding: 36px 24px 28px;
 }
 .site-footer::before {
-  width: 94.4%;
+  width: 118%;
   aspect-ratio: 2005 / 835;
   height: auto;
-  left: -10.2%;
-  top: -43.8%;
+  left: -22%;
+  top: -62%;
 }
 .footer-grid {
   width: min(var(--max), 100%);
@@ -427,12 +427,12 @@ button, input, textarea, select { font: inherit; }
   padding: 42px 0;
 }
 .page-hero::before {
-  width: 62.4%;
+  width: 78%;
   aspect-ratio: 2005 / 835;
   height: auto;
-  right: -8.2%;
+  right: -16%;
   left: auto;
-  top: -27.7%;
+  top: -48%;
 }
 .page-hero p { color: #d5d5d5; max-width: 62ch; }
 .prose h2 { margin-top: 28px; }
@@ -467,19 +467,19 @@ button, input, textarea, select { font: inherit; }
   .review-grid { grid-template-columns: 1fr 1fr; }
   .hero { padding: 32px 18px; }
   .hero::before {
-    width: 184%;
-    left: -39%;
-    top: -1%;
+    width: 230%;
+    left: -62%;
+    top: -4%;
   }
   .page-hero::before {
-    width: 120%;
-    right: -19%;
-    top: -33.6%;
+    width: 150%;
+    right: -34%;
+    top: -42%;
   }
   .site-footer::before {
-    width: 168%;
-    left: -27%;
-    top: -2.2%;
+    width: 210%;
+    left: -48%;
+    top: -6%;
   }
   .logo-link img, .logo-link svg { width: 108px; height: 108px; }
   .offer-bar { flex-direction: column; align-items: flex-start; }

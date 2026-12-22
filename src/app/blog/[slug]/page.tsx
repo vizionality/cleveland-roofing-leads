@@ -87,7 +87,7 @@ export default async function BlogPostPage({ params }: Props) {
         </div>
       </section>
       <section className="section">
-        <div className="wrap split-grid blog-layout">
+        <div className="narrow">
           <article className="prose">
             <p className="meta-line">
               By Cleveland Home Roofing · Published <time dateTime={post.date}>{post.date}</time> · Updated{" "}
@@ -125,16 +125,6 @@ export default async function BlogPostPage({ params }: Props) {
               </Link>
             </p>
           </article>
-          <aside className="form-card blog-quote-card">
-            <h2>Request a quote</h2>
-            <p className="sub">
-              This guide is general homeowner information. Use the contact form if you want a local
-              roofing follow-up for your Cleveland-area home.
-            </p>
-            <Link className="btn btn-primary btn-block" href="/contact">
-              Request a quote
-            </Link>
-          </aside>
         </div>
       </section>
       <FaqSection

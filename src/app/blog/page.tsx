@@ -5,6 +5,7 @@ import { CtaBanner } from "@/components/CtaBanner";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteImage } from "@/components/SiteImage";
 import { posts } from "@/data/posts";
+import { formatDate } from "@/lib/formatDate";
 import { breadcrumbSchema, graph } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
@@ -16,6 +17,10 @@ export const metadata: Metadata = pageMetadata({
   image: "/images/autumn-roof.jpg",
   imageAlt: "Autumn leaves collecting on a residential roof",
 });
+
+const newestFirst = [...posts].sort((a, b) => b.date.localeCompare(a.date));
+// Three cards per row on desktop: a lone last card is avoided by widening the first.
+const widenFirst = newestFirst.length % 3 === 1;
 
 export default function BlogIndexPage() {
   return (
@@ -44,18 +49,21 @@ export default function BlogIndexPage() {
             inspection is useful. They are general homeowner information, not insurance or legal advice.
           </p>
           <div className="blog-grid">
-            {posts.map((post) => (
-              <Link className="blog-card" href={`/blog/${post.slug}`} key={post.slug}>
-                <SiteImage src={post.image} alt={post.imageAlt} sizes="(max-width: 960px) 100vw, 360px" />
-                <div className="body">
-                  <h2>{post.title}</h2>
-                  <p className="meta-line">
-                    <time dateTime={post.date}>{post.date}</time> · Cleveland Home Roofing
-                  </p>
-                  <p>{post.description}</p>
-                </div>
-              </Link>
-            ))}
+            {newestFirst.map((post, index) => {
+              const wide = widenFirst && index === 0;
+              return (
+                <Link className={wide ? "blog-card blog-card-wide" : "blog-card"} href={`/blog/${post.slug}`} key={post.slug}>
+                  <SiteImage src={post.image} alt={post.imageAlt} sizes={wide ? "(max-width: 960px) 100vw, 560px" : "(max-width: 960px) 100vw, 360px"} />
+                  <div className="body">
+                    <h2>{post.title}</h2>
+                    <p className="meta-line">
+                      <time dateTime={post.date}>{formatDate(post.date)}</time> · Cleveland Home Roofing
+                    </p>
+                    <p>{post.description}</p>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>

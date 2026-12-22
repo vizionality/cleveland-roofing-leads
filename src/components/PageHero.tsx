@@ -8,6 +8,7 @@ export function PageHero({
   eyebrow,
   title,
   lead,
+  text,
   source,
   defaultIssue,
   secondaryHref = "/services",
@@ -18,6 +19,8 @@ export function PageHero({
   eyebrow: string;
   title: string;
   lead: string;
+  /** Optional second paragraph under the lead. */
+  text?: string;
   source: string;
   defaultIssue?: string;
   secondaryHref?: string;
@@ -34,6 +37,7 @@ export function PageHero({
             <p className="eyebrow">{eyebrow}</p>
             <h1>{title}</h1>
             <p className="lead">{lead}</p>
+            {text ? <p className="lead">{text}</p> : null}
             <div className="hero-actions">
               {card ? null : (
                 <a className="btn btn-primary" href="#request">

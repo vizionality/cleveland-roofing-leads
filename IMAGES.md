@@ -21,6 +21,7 @@ Pexels photos are free to use, including commercially, under the [Pexels License
 | `hero-craftsman.jpg` | Home page hero: wider copy of `house-craftsman.jpg` | Pexels contributor | https://www.pexels.com/photo/186077/ |
 | `american-suburban.jpg` | Two-story suburban house | Curtis Adams | https://www.pexels.com/photo/american-suburban-family-house-4469133/ |
 | `brick-suburban.jpg` | Brick suburban house | Curtis Adams | https://www.pexels.com/photo/american-style-suburb-bungalow-with-small-yard-4469168/ |
+| `cta-brick-roof.jpg` | Red "Need Roof Repair" section: wider crop of `brick-suburban.jpg` | Curtis Adams | https://www.pexels.com/photo/american-style-suburb-bungalow-with-small-yard-4469168/ |
 | `modern-house.jpg` | Two-story house exterior | Pexels contributor | https://www.pexels.com/photo/house-exterior-during-daytime-6422929/ |
 | `gutter-rain.jpg` | Rain pouring from a gutter | Devin Brown | https://www.pexels.com/photo/water-on-the-gutter-in-macro-shot-photography-13307118/ |
 | `gutter-drips.jpg` | Water dripping from a gutter | Zeynep Sude Emek | https://www.pexels.com/photo/water-drops-in-gutter-20113440/ |

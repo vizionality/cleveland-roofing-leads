@@ -1,6 +1,7 @@
 import { mkdir, appendFile } from "node:fs/promises";
 import path from "node:path";
 import { sql } from "@/lib/db";
+import { blobStoreConfigured, saveLeadToBlob } from "@/lib/leadBlob";
 import { leadFieldLimits } from "@/lib/leadLimits";
 
 export { leadFieldLimits };
@@ -72,6 +73,12 @@ class DatabaseLeadStore implements LeadStore {
   }
 }
 
+class BlobLeadStore implements LeadStore {
+  async save(lead: LeadRecord) {
+    await saveLeadToBlob(lead);
+  }
+}
+
 class WebhookLeadStore implements LeadStore {
   constructor(private url: string) {}
   async save(lead: LeadRecord) {
@@ -95,12 +102,30 @@ class CompositeLeadStore implements LeadStore {
   }
 }
 
+function onVercel() {
+  return process.env.VERCEL === "1";
+}
+
 export function getLeadStore(): LeadStore {
-  const published = (process.env.CURSOR_APP_ID?.trim() ?? "") !== "";
-  const stores: LeadStore[] = [new DatabaseLeadStore()];
-  if (!published) stores.unshift(new FileLeadStore());
+  const stores: LeadStore[] = [];
+  const databaseUrl = process.env.DATABASE_URL?.trim() ?? "";
+
+  if (blobStoreConfigured()) stores.push(new BlobLeadStore());
+  if (databaseUrl) stores.push(new DatabaseLeadStore());
+
+  // Local disk and in-memory PGlite are not durable on Vercel.
+  if (!onVercel() && !blobStoreConfigured() && !databaseUrl) {
+    stores.push(new FileLeadStore());
+    stores.push(new DatabaseLeadStore());
+  }
+
   const webhook = process.env.LEADS_WEBHOOK_URL?.trim();
   if (webhook) stores.push(new WebhookLeadStore(webhook));
+
+  if (stores.length === 0 || (stores.length === 1 && webhook && stores[0] instanceof WebhookLeadStore)) {
+    throw new Error("No durable lead store is configured");
+  }
+
   return new CompositeLeadStore(stores);
 }
 

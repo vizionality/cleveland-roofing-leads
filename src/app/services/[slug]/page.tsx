@@ -95,6 +95,7 @@ export default async function ServicePage({ params }: Props) {
         eyebrow={service.eyebrow}
         title={`${service.title} in Cleveland`}
         lead={service.summary}
+        text={service.heroText}
         source={`service-${service.slug}`}
         defaultIssue={service.formIssue}
         secondaryHref="/services"

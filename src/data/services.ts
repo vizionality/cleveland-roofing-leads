@@ -3,6 +3,8 @@ export type Service = {
   title: string;
   eyebrow: string;
   summary: string;
+  /** Second paragraph in the page hero. */
+  heroText: string;
   image: string;
   imageAlt: string;
   formIssue: string;
@@ -17,6 +19,8 @@ export const services: Service[] = [
     title: "Roof Repair",
     eyebrow: "Fix leaks and damaged shingles",
     summary: "Request help for missing shingles, flashing leaks, and worn roof sections.",
+    heroText:
+      "Damage limited to one area, such as a few missing shingles or a single flashing leak, can often be repaired without replacing the whole roof. Tell us what you can see from the ground and whether water has come inside. A local roofing contractor can follow up about the cause, the repair, and a free estimate.",
     image: "/images/unsplash-roofer.jpg",
     imageAlt: "Roofer working on a residential shingle roof",
     formIssue: "Missing or damaged shingles",
@@ -38,6 +42,8 @@ export const services: Service[] = [
     title: "Roof Replacement",
     eyebrow: "When repair is no longer enough",
     summary: "Compare replacement options for aging asphalt roofs across Greater Cleveland.",
+    heroText:
+      "Replacement is worth pricing when shingles are curling on several slopes, leaks keep coming back, or the roof is near the end of its service life. Share the roof's approximate age and any past repairs, if you know them. A local contractor can follow up about materials, scope, and a free estimate.",
     image: "/images/roof-replacement.jpg",
     imageAlt: "Roofer installing new shingles on a house roof",
     formIssue: "Roof replacement estimate",
@@ -59,6 +65,8 @@ export const services: Service[] = [
     title: "Storm and Leak Damage",
     eyebrow: "After wind, hail, or heavy rain",
     summary: "Get a roof checked after Cleveland storms, then decide on repair or a claim.",
+    heroText:
+      "Stay off the roof and look from the ground for missing shingles, dented vents, and fallen branches. Photograph what you can see safely, and check ceilings for new stains. Tell us when the storm hit and what changed, so a local contractor can follow up about an inspection, temporary protection, or repairs.",
     image: "/images/storm-lightning.jpg",
     imageAlt: "Lightning over a suburban house during a storm",
     formIssue: "Storm or wind damage",
@@ -80,6 +88,8 @@ export const services: Service[] = [
     title: "Roof Leak Repair",
     eyebrow: "Stop water before it spreads",
     summary: "Trace ceiling stains, attic drips, and wall leaks back to the roof.",
+    heroText:
+      "The stain on your ceiling may be several feet from where water gets in. Worn flashing, cracked vent boots, damaged shingles, and ice dams are all common sources. Tell us which room is wet and whether it happens during rain, wind, or a thaw. A local contractor can follow up about finding the source and fixing it.",
     image: "/images/ceiling-stain.jpg",
     imageAlt: "Water stains spreading across a bedroom ceiling",
     formIssue: "Roof leak",
@@ -101,6 +111,8 @@ export const services: Service[] = [
     title: "Roof Inspection",
     eyebrow: "Seasonal roof checkups",
     summary: "Schedule a roof inspection before winter or after a major storm.",
+    heroText:
+      "Small problems like a lifted shingle or cracked flashing are hard to spot from the yard. An inspection can show whether to repair, monitor, or replace, before you spend money on the wrong fix. Tell us the roof's approximate age and anything that worries you, and a local contractor can follow up about timing.",
     image: "/images/ladder-inspection.jpg",
     imageAlt: "Roofer climbing a ladder to inspect a residential roof",
     formIssue: "Roof inspection",
@@ -122,6 +134,8 @@ export const services: Service[] = [
     title: "Gutters and Drainage",
     eyebrow: "Keep water moving off the roof",
     summary: "Clogged or loose gutters can send water behind fascia and into the roof edge.",
+    heroText:
+      "Overflow during rain, sagging sections, and stained siding are signs that water is not draining where it should. Tell us where it spills over and whether you have noticed soft wood or ice along the roof edge. A local contractor can follow up about cleaning, repairs, or a closer look at the roof edge.",
     image: "/images/gutter-drips.jpg",
     imageAlt: "Rain dripping from a residential gutter",
     formIssue: "Gutter problem",

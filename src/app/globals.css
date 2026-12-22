@@ -71,12 +71,9 @@ button, input, textarea, select { font: inherit; }
 .hero-shell { padding: 0 16px 8px; }
 .hero {
   background-color: var(--charcoal);
-  background-image:
-    linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px),
-    radial-gradient(circle at 20% 20%, rgba(255,255,255,0.04), transparent 28%),
-    radial-gradient(circle at 80% 70%, rgba(192,57,43,0.08), transparent 32%);
-  background-size: 28px 28px, 28px 28px, auto, auto;
+  background-image: url("/patterns/roof-tile.svg");
+  background-repeat: repeat;
+  background-size: 48px 48px;
   color: white;
   padding: 48px 28px;
 }
@@ -366,7 +363,10 @@ button, input, textarea, select { font: inherit; }
 .cta-banner p { margin: 0 0 18px; }
 
 .site-footer {
-  background: var(--charcoal-deep);
+  background-color: var(--charcoal-deep);
+  background-image: url("/patterns/roof-tile.svg");
+  background-repeat: repeat;
+  background-size: 48px 48px;
   color: #ddd;
   margin: 0 16px 16px;
   padding: 36px 24px 28px;
@@ -392,7 +392,10 @@ button, input, textarea, select { font: inherit; }
 .footer-links a { color: #ddd; font-weight: 600; }
 
 .page-hero {
-  background: var(--charcoal);
+  background-color: var(--charcoal);
+  background-image: url("/patterns/roof-tile.svg");
+  background-repeat: repeat;
+  background-size: 48px 48px;
   color: white;
   padding: 42px 0;
 }

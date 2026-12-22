@@ -31,11 +31,23 @@ export function readAdParams(params: URLSearchParams): AdParams {
   return Object.fromEntries(entries) as AdParams;
 }
 
+// Search text stays private, so it is never saved with a lead.
+function withoutSearchText(address: string) {
+  try {
+    const url = new URL(address);
+    if (url.origin !== window.location.origin || url.pathname !== "/search") return address;
+    url.searchParams.delete("q");
+    return url.href;
+  } catch {
+    return address;
+  }
+}
+
 function readVisit(): TrackingPayload {
   return {
     ...readAdParams(new URLSearchParams(window.location.search)),
-    referrer: document.referrer.slice(0, leadFieldLimits.referrer),
-    landingPage: window.location.href.slice(0, leadFieldLimits.landingPage),
+    referrer: withoutSearchText(document.referrer).slice(0, leadFieldLimits.referrer),
+    landingPage: withoutSearchText(window.location.href).slice(0, leadFieldLimits.landingPage),
   };
 }
 

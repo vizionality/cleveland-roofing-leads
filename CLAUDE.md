@@ -50,6 +50,7 @@ Next.js 15 App Router, React 19, TypeScript, plain CSS in `src/app/globals.css`.
 | Blog posts (10) | `src/data/posts.ts` |
 | FAQs | `src/data/faqs.ts` |
 | Page hero and form | `src/components/PageHero.tsx`, `src/components/LeadForm.tsx` |
+| Search: matching, index, header panel | `src/lib/search.ts`, `src/lib/searchIndex.ts`, `src/components/SearchPanel.tsx` |
 | Metadata and JSON-LD | `src/lib/seo.ts`, `src/lib/schema.ts` |
 | Lead validation and storage | `src/lib/leads.ts`, `src/lib/leadLimits.ts`, `src/lib/leadBlob.ts`, `src/lib/leadEmail.ts` |
 
@@ -61,6 +62,7 @@ Next.js 15 App Router, React 19, TypeScript, plain CSS in `src/app/globals.css`.
 - `/services` and `/services/[slug]`: roof-repair, roof-replacement, storm-damage, leak-repair, roof-inspection, gutters
 - `/service-area` and `/service-area/[slug]`: cleveland, lakewood, parma, cleveland-heights, shaker-heights, euclid, garfield-heights, maple-heights, south-euclid, university-heights, brooklyn, parma-heights, fairview-park, rocky-river, westlake, strongsville
 - `/blog` and `/blog/[slug]`
+- `/search?q=`: results page, noindex and left out of the sitemap
 - `/llms.txt`, `/sitemap.xml`, `/robots.txt`
 
 ## Design rules
@@ -68,11 +70,11 @@ Next.js 15 App Router, React 19, TypeScript, plain CSS in `src/app/globals.css`.
 The design follows the original landing template: same colors, style, and section order.
 
 - **Colors:** use the variables in `globals.css`. Red `#c0392b`, dark sections `#1f1f1f` to `#232323`, cream `#f6efe4`, light gray `#f2f2f2`.
-- **Header:** logo on the left, phone link and red "Request Quote" button on the right. Keep it short, about 93px on desktop.
+- **Header:** logo on the left, phone link and red "Request Quote" button on the right. A search icon sits left of the phone link. Keep it short, about 93px on desktop. At 640px and narrower, the nav links are behind a hamburger menu button; without JavaScript the links show instead.
 - **Logos:** the nav logo (`public/logo-nav.svg`, a vector traced from `public/logo-nav.png`) is transparent, with no black fill and no circular rings, and is 15% smaller than the original. The footer uses the full circular emblem (`public/logo.png`).
 - **Home hero:** the home page hero uses a photo (`public/images/hero-craftsman.jpg`) under a dark overlay, with no watermark. Keep the text at 4.5:1 contrast or better against it.
 - **Watermark:** the dark inner-page heroes, dark inner-page headers, and dark footer each have one large roof-and-chimney watermark (`public/patterns/roof-watermark.svg`). Never use small repeating icons, and keep it sharp.
-- **Hero and form:** every page except the blog opens with the dark hero, with the "Request service" form on the right. Each of those pages has exactly one form, in the hero. On mobile it stacks under the headline.
+- **Hero and form:** every page except the blog and `/search` opens with the dark hero, with the "Request service" form on the right. Each of those pages has exactly one form, in the hero. On mobile it stacks under the headline.
 - **Blog:** no forms on the index or posts. "Request a quote" links go to `/contact`.
 
 ## Content rules
@@ -83,6 +85,13 @@ The design follows the original landing template: same colors, style, and sectio
 - The phone (216) 555-0148 and the email hello@example.com are placeholders. Replace them only with real details from the owner.
 - The home page has no review section. Add one back only with real reviews from the owner. The review card styles are still in `globals.css`.
 - Each local page has its own copy, FAQs, and structure. Don't turn them into copies of each other, because Google penalizes duplicate content.
+
+## Search
+
+- Services, local pages, posts, and FAQs are indexed from `src/data` automatically. A new page outside those files needs a line in `src/lib/searchIndex.ts`.
+- The panel code and `/search-index.json` load only when someone opens search. Don't import `searchIndex.ts` into client components, because that ships all the site's content to the browser.
+- `/search` works without JavaScript and has no lead form.
+- Don't log or store what people type. `src/lib/tracking.ts` removes it from the referrer and landing page saved with leads.
 
 ## SEO and GEO
 
@@ -121,6 +130,6 @@ Remove items as they are finished.
 
 - Replace the placeholder phone and email (waiting on the owner)
 - Add a review section once there are real reviews (waiting on the owner)
-- Add GA4 and GTM (waiting on the IDs)
+- Add GA4 and GTM (waiting on the IDs). Before turning them on, set GA4 to redact the `q` URL parameter and turn off its site search tracking, so search text is not stored
 - Verify the site in Google Search Console and Bing Webmaster Tools, and submit the sitemap
 - Review the privacy policy and terms

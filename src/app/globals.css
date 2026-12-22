@@ -167,7 +167,6 @@ button, input, textarea, select { font: inherit; }
 .search-page .search-title { font-size: 18px; }
 .search-page .search-summary { font-size: 15px; }
 
-.hero-shell { padding: 0 16px 8px; }
 .hero {
   position: relative;
   overflow: hidden;
@@ -508,7 +507,6 @@ button, input, textarea, select { font: inherit; }
 .faq-item .plus { color: var(--red); font-size: 22px; line-height: 1; }
 .faq-item .answer { padding: 0 0 16px; color: var(--muted); }
 
-.cta-shell { padding: 0 16px; }
 .cta-banner {
   position: relative;
   min-height: 280px;
@@ -519,12 +517,10 @@ button, input, textarea, select { font: inherit; }
   color: white;
   overflow: hidden;
 }
-.cta-banner img {
-  object-fit: cover;
-}
+.cta-banner img { object-fit: cover; object-position: 30% 40%; }
 .cta-banner .overlay {
   position: absolute; inset: 0;
-  background: rgba(140, 28, 22, 0.78);
+  background: radial-gradient(ellipse 60% 120% at center, rgba(120, 24, 19, 0.86) 0%, rgba(130, 26, 20, 0.64) 100%);
 }
 .cta-banner .inner { position: relative; z-index: 1; padding: 48px 20px; }
 .cta-banner h2 { margin: 0 0 10px; font-size: clamp(26px, 3.5vw, 40px); }
@@ -535,7 +531,6 @@ button, input, textarea, select { font: inherit; }
   overflow: hidden;
   background-color: var(--charcoal-deep);
   color: #ddd;
-  margin: 0 16px 16px;
   padding: 36px 24px 28px;
 }
 .site-footer::before {
@@ -604,6 +599,15 @@ button, input, textarea, select { font: inherit; }
 .blog-card h2, .service-card h2 { font-size: 18px; margin: 0 0 8px; }
 .blog-card p, .service-card p { margin: 0; color: var(--muted); font-size: 14px; }
 
+/* Newest post across the full row, when the last row would otherwise hold a single card. */
+@media (min-width: 961px) {
+  .blog-card-wide { grid-column: 1 / -1; flex-direction: row; align-items: center; }
+  .blog-card-wide img { flex: 0 0 50%; width: 50% !important; height: 300px !important; }
+  .blog-card-wide .body { padding: 28px; }
+  .blog-card-wide h2 { font-size: 26px; line-height: 1.2; }
+  .blog-card-wide p { font-size: 16px; }
+}
+
 .inner-form-wrap { margin-top: 28px; }
 .area-grid {
   display: grid;
@@ -662,8 +666,7 @@ button, input, textarea, select { font: inherit; }
 @media (max-width: 640px) {
   .row-2, .card-grid, .review-grid { grid-template-columns: 1fr; }
   .section { padding: 44px 0; }
-  .site-footer { margin: 0; }
-  .hero-shell, .cta-shell { padding: 0; }
+  .row-2 { row-gap: 0; }
   .header-bar { width: calc(100% - 24px); }
   .header-actions { gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
   .header-quote { padding: 8px 10px; font-size: 12px; }

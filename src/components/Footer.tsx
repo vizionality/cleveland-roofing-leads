@@ -15,12 +15,10 @@ export function Footer() {
           <h3>Cleveland</h3>
           <p>{site.city}</p>
           <p>{site.serviceArea}</p>
-          <a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a>
         </div>
         <div>
           <h3>Request help</h3>
           <p>Repair, replacement, leaks, storm damage, inspections, and gutters.</p>
-          <a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a>
         </div>
         <div>
           <h3>Contact</h3>

@@ -75,7 +75,7 @@ export default async function AreaDetailPage({ params }: Props) {
         <div className="wrap about-grid">
           <div>
             <p className="eyebrow">{area.name} roofing requests</p>
-            <h2>{area.h1}</h2>
+            <h2>{area.introHeading ?? area.h1}</h2>
             <p className="answer-first">{area.answerFirst}</p>
             <p className="muted">
               Sending the form does not hire a contractor. You can also{" "}

@@ -6,11 +6,10 @@ export function CtaBanner() {
     <section className="cta-shell">
       <div className="cta-banner">
         <Image
-          src="/images/storm-lightning.jpg"
-          alt="Storm clouds and lightning over a suburban house"
+          src="/images/cta-brick-roof.jpg"
+          alt=""
           fill
           sizes="100vw"
-          style={{ objectFit: "cover" }}
         />
         <div className="overlay" />
         <div className="inner">

@@ -26,7 +26,7 @@ const issues = [
 export function LeadForm({
   source,
   heading = "Request service",
-  subheading = "Two quick steps. Start with how to reach you.",
+  subheading = "Tell us how to reach you and what is happening.",
   submitLabel = "Get my callback",
   defaultIssue = "",
 }: Props) {
@@ -196,7 +196,7 @@ export function LeadForm({
           required
           defaultValue={defaultIssue}
         >
-          <option value="">e.g. Leak in the upstairs ceiling after rain</option>
+          <option value="">Choose one</option>
           {issues.map((issue) => (
             <option key={issue} value={issue}>
               {issue}

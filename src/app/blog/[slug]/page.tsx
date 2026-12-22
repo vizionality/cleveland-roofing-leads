@@ -8,6 +8,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { SiteImage } from "@/components/SiteImage";
 import { postAnswers, postFaqs } from "@/data/faqs";
 import { getPost, posts } from "@/data/posts";
+import { formatDate } from "@/lib/formatDate";
 import { breadcrumbSchema, faqSchema, graph, organizationSchema } from "@/lib/schema";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
 
@@ -90,8 +91,8 @@ export default async function BlogPostPage({ params }: Props) {
         <div className="narrow">
           <article className="prose">
             <p className="meta-line">
-              By Cleveland Home Roofing · Published <time dateTime={post.date}>{post.date}</time> · Updated{" "}
-              <time dateTime="2026-12-22">2026-12-22</time>
+              By Cleveland Home Roofing · Published <time dateTime={post.date}>{formatDate(post.date)}</time> · Updated{" "}
+              <time dateTime="2026-12-22">{formatDate("2026-12-22")}</time>
             </p>
             <p className="answer-first">{answer}</p>
             <div className="photo-round" style={{ marginBottom: 20 }}>

@@ -57,6 +57,8 @@ export type AreaPage = {
   eyebrow: string;
   h1: string;
   hero: string;
+  /** Heading of the section under the hero. Falls back to h1. */
+  introHeading?: string;
   answerFirst: string;
   image: string;
   imageAlt: string;
@@ -184,6 +186,7 @@ export const areas: AreaPage[] = [
     eyebrow: "Lakewood, Ohio",
     h1: "Lakewood roofs sit close to the lake",
     hero: "Lakewood is an inner-ring west suburb on Lake Erie. Wind off the water, older housing, and tight lots shape many roofing requests.",
+    introHeading: "Common reasons for a Lakewood roof request",
     answerFirst:
       "Lakewood requests often involve older houses, including doubles, on compact lots near the lake. Wind, ice at the eaves, and aging flashing are common reasons to ask for a follow-up.",
     image: "/images/house-gables.jpg",

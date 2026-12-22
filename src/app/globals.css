@@ -515,9 +515,28 @@ button, input, textarea, select { font: inherit; }
 .blog-card p, .service-card p { margin: 0; color: var(--muted); font-size: 14px; }
 
 .inner-form-wrap { margin-top: 28px; }
+.area-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 24px;
+}
+.area-card {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+}
+.area-card h3 { margin: 0 0 8px; font-size: 18px; }
+.area-card p { margin: 0; color: var(--muted); font-size: 14px; }
+.area-form-wrap { max-width: 520px; }
+.narrow-area { max-width: 760px; }
+.area-bullets { margin: 12px 0 0; padding-left: 18px; color: #333; }
 
 @media (max-width: 960px) {
-  .hero-grid, .about-grid, .split-grid, .faq-grid, .two-cards, .review-grid, .steps, .footer-grid, .blog-grid, .service-grid {
+  .hero-grid, .about-grid, .split-grid, .faq-grid, .two-cards, .review-grid, .steps, .footer-grid, .blog-grid, .service-grid, .area-grid {
     grid-template-columns: minmax(0, 1fr);
   }
   .review-grid { grid-template-columns: 1fr 1fr; }

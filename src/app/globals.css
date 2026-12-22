@@ -229,6 +229,8 @@ button, input, textarea, select { font: inherit; }
 }
 .about-grid { grid-template-columns: 1.3fr 0.7fr; }
 .split-grid { grid-template-columns: 0.9fr 1.1fr; }
+.blog-layout { align-items: start; grid-template-columns: 1.2fr 0.8fr; }
+.blog-quote-card { position: sticky; top: 16px; }
 .faq-grid { grid-template-columns: 0.8fr 1.2fr; align-items: start; }
 
 .red-card {
@@ -546,6 +548,7 @@ button, input, textarea, select { font: inherit; }
   .logo-link { grid-area: logo; }
   .header-actions { grid-area: actions; justify-self: end; min-width: 0; }
   .nav { grid-area: nav; justify-content: flex-start; padding-top: 0; }
+  .blog-quote-card { position: static; }
 }
 @media (max-width: 640px) {
   .row-2, .card-grid, .review-grid { grid-template-columns: 1fr; }

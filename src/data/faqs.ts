@@ -35,6 +35,33 @@ export const homeFaqs: FaqItem[] = [
   },
 ];
 
+export const servicesIndexFaqs: FaqItem[] = [
+  {
+    q: "Which Cleveland roofing service should I request first?",
+    a: "Start with the problem you can see. Missing or lifted shingles usually fit roof repair. A ceiling stain or drip fits leak repair. Wind or hail damage fits storm follow-up. An aging roof with widespread wear may need a replacement estimate. If you are unsure, request an inspection and describe what you noticed.",
+  },
+  {
+    q: "Can one request cover more than one roofing service?",
+    a: "Yes. Many Cleveland homes need more than one look, such as storm damage plus gutter overflow, or a leak plus an inspection. Use the form and list each issue. A local follow-up can sort which work belongs together.",
+  },
+  {
+    q: "Do I need a roof inspection before I ask for a repair?",
+    a: "Not always. If the damage is obvious and limited, a repair request is reasonable. An inspection helps when leaks keep returning, the roof is older, or you cannot tell whether the next step is repair or replacement.",
+  },
+  {
+    q: "Are gutters part of Cleveland roofing services?",
+    a: "Yes. Clogged or loose gutters can send water behind the fascia and make a roof-edge problem look like a field leak. Include gutter overflow, ice at the eaves, or downspout issues when you send a request.",
+  },
+  {
+    q: "What should I include when I request a roofing service?",
+    a: "Include your name, phone, ZIP code, and what is happening. Note whether the problem started after wind, hail, heavy rain, or a freeze. Ground-level photos help if you can take them safely. Stay off the roof.",
+  },
+  {
+    q: "Does sending a services request hire a contractor?",
+    a: "No. Cleveland Home Roofing collects the request so a local roofing contact can follow up. Sending the form does not hire anyone, set a price, or create an obligation.",
+  },
+];
+
 export const serviceFaqs: Record<string, FaqItem[]> = {
   "roof-repair": [
     {

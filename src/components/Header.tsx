@@ -13,7 +13,7 @@ export function Header() {
     <header className="site-header">
       <div className="header-bar">
         <Link href="/" className="logo-link" aria-label="Cleveland Home Roofing home">
-          <Logo />
+          <Logo variant="nav" />
         </Link>
         <nav className="nav" aria-label="Primary">
           {nav.map((item) => (

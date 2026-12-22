@@ -15,7 +15,7 @@ export function GET() {
     "",
     "## Key pages",
     `- [Home](${absoluteUrl("/")}): Cleveland roof repair, replacement, storm, leak, inspection, and gutter requests.`,
-    `- [Services](${absoluteUrl("/services")}): Overview of roofing request types.`,
+    `- [Services](${absoluteUrl("/services")}): Overview of roof repair, replacement, leak, storm, inspection, and gutter requests, including how to choose a service and send the form.`,
     ...services.map((service) => `- [${service.title}](${absoluteUrl(`/services/${service.slug}`)}): ${service.summary}`),
     `- [Service area](${absoluteUrl("/service-area")}): Cleveland and nearby Greater Cleveland communities.`,
     `- [About](${absoluteUrl("/about")}): What the request desk does and does not claim.`,

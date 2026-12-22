@@ -6,7 +6,6 @@ import { CtaBanner } from "@/components/CtaBanner";
 import { FaqSection } from "@/components/FaqSection";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteImage } from "@/components/SiteImage";
-import { LeadForm } from "@/components/LeadForm";
 import { postAnswers, postFaqs } from "@/data/faqs";
 import { getPost, posts } from "@/data/posts";
 import { breadcrumbSchema, faqSchema, graph, organizationSchema } from "@/lib/schema";
@@ -88,7 +87,7 @@ export default async function BlogPostPage({ params }: Props) {
         </div>
       </section>
       <section className="section">
-        <div className="wrap split-grid">
+        <div className="wrap split-grid blog-layout">
           <article className="prose">
             <p className="meta-line">
               By Cleveland Home Roofing · Published <time dateTime={post.date}>{post.date}</time> · Updated{" "}
@@ -118,9 +117,24 @@ export default async function BlogPostPage({ params }: Props) {
               <li><Link href="/blog">All roofing guides</Link></li>
               <li><Link href="/service-area">Greater Cleveland service area</Link></li>
               {serviceLink ? <li><Link href={serviceLink.href}>{serviceLink.label}</Link></li> : null}
+              <li><Link href="/contact">Request a quote</Link></li>
             </ul>
+            <p>
+              <Link className="btn btn-primary" href="/contact">
+                Request a quote
+              </Link>
+            </p>
           </article>
-          <LeadForm source={`blog-${post.slug}`} defaultIssue={post.serviceIssue} />
+          <aside className="form-card blog-quote-card">
+            <h2>Request a quote</h2>
+            <p className="sub">
+              This guide is general homeowner information. Use the contact form if you want a local
+              roofing follow-up for your Cleveland-area home.
+            </p>
+            <Link className="btn btn-primary btn-block" href="/contact">
+              Request a quote
+            </Link>
+          </aside>
         </div>
       </section>
       <FaqSection

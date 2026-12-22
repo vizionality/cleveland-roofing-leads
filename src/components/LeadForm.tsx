@@ -210,6 +210,17 @@ export function LeadForm({
           onChange={(e) => update("email", e.target.value)}
         />
       </div>
+      <div className="field">
+        <label htmlFor={`${source}-details`}>Details (optional)</label>
+        <textarea
+          id={`${source}-details`}
+          name="details"
+          rows={3}
+          maxLength={leadFieldLimits.details}
+          value={form.details}
+          onChange={(e) => update("details", e.target.value)}
+        />
+      </div>
       <button className="btn btn-primary btn-block" type="submit" disabled={status === "submitting"}>
         {status === "submitting" ? "Sending..." : `${submitLabel} →`}
       </button>

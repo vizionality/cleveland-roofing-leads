@@ -79,6 +79,26 @@ class BlobLeadStore implements LeadStore {
   }
 }
 
+const WEBHOOK_TIMEOUT_MS = 5000;
+
+class WebhookStatusError extends Error {
+  constructor(readonly status: number) {
+    super("Lead webhook rejected the submission");
+  }
+}
+
+// Log only the random lead ID and the kind of failure. Error messages and
+// response bodies can contain the webhook URL or the homeowner's details.
+function logWebhookFailure(lead: LeadRecord, error: unknown) {
+  const reason =
+    error instanceof WebhookStatusError
+      ? `HTTP ${error.status}`
+      : error instanceof Error
+        ? error.name
+        : "unknown error";
+  console.error(`Lead webhook failed after the lead was saved. leadId=${lead.id} reason=${reason}`);
+}
+
 class WebhookLeadStore implements LeadStore {
   constructor(private url: string) {}
   async save(lead: LeadRecord) {
@@ -86,18 +106,28 @@ class WebhookLeadStore implements LeadStore {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(lead),
+      signal: AbortSignal.timeout(WEBHOOK_TIMEOUT_MS),
     });
     if (!response.ok) {
-      throw new Error("Lead webhook rejected the submission");
+      throw new WebhookStatusError(response.status);
     }
   }
 }
 
 class CompositeLeadStore implements LeadStore {
-  constructor(private stores: LeadStore[]) {}
+  constructor(
+    private durableStores: LeadStore[],
+    private webhook?: LeadStore,
+  ) {}
   async save(lead: LeadRecord) {
-    for (const store of this.stores) {
+    for (const store of this.durableStores) {
       await store.save(lead);
+    }
+    // The lead is already saved, so a webhook failure must not fail the request.
+    try {
+      await this.webhook?.save(lead);
+    } catch (error) {
+      logWebhookFailure(lead, error);
     }
   }
 }
@@ -119,14 +149,12 @@ export function getLeadStore(): LeadStore {
     stores.push(new DatabaseLeadStore());
   }
 
-  const webhook = process.env.LEADS_WEBHOOK_URL?.trim();
-  if (webhook) stores.push(new WebhookLeadStore(webhook));
-
-  if (stores.length === 0 || (stores.length === 1 && webhook && stores[0] instanceof WebhookLeadStore)) {
+  if (stores.length === 0) {
     throw new Error("No durable lead store is configured");
   }
 
-  return new CompositeLeadStore(stores);
+  const webhook = process.env.LEADS_WEBHOOK_URL?.trim();
+  return new CompositeLeadStore(stores, webhook ? new WebhookLeadStore(webhook) : undefined);
 }
 
 function readField(body: Record<string, unknown>, key: keyof typeof leadFieldLimits, fallback = "") {

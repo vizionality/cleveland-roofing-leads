@@ -206,6 +206,7 @@ button, input, textarea, select { font: inherit; }
   outline: 2px solid rgba(192, 57, 43, 0.35);
   border-color: var(--red);
 }
+.field textarea { resize: vertical; }
 .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .form-note { margin: 10px 0 0; font-size: 11px; color: #777; }
 .form-error { color: var(--red); font-size: 13px; margin: 0 0 8px; }

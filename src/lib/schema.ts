@@ -1,4 +1,4 @@
-import { site } from "@/config/site";
+import { hasRealEmail, hasRealPhone, site } from "@/config/site";
 import { absoluteUrl, getSiteUrl, organizationId, websiteId } from "@/lib/seo";
 
 export function organizationSchema() {
@@ -14,8 +14,8 @@ export function organizationSchema() {
       "@type": "AdministrativeArea",
       name: "Greater Cleveland, Ohio",
     },
-    telephone: site.phoneTel,
-    email: site.email,
+    ...(hasRealPhone ? { telephone: site.phoneTel } : {}),
+    ...(hasRealEmail ? { email: site.email } : {}),
   };
 }
 

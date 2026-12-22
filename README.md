@@ -41,7 +41,7 @@ Each valid form POST to `/api/leads` is validated and saved.
 1. **Local / this environment:** leads append to `data/leads.jsonl` and are also saved in a local database. The JSONL file is gitignored.
 2. **Vercel:** when `BLOB_READ_WRITE_TOKEN` or `BLOB_STORE_ID` is set, each lead is saved as a private JSON object under `leads/`. A submission succeeds only after that durable save.
 3. **Postgres:** if `DATABASE_URL` is set, the lead is also saved there.
-4. **Optional webhook:** set `LEADS_WEBHOOK_URL` to a CRM, Zapier, Make, or custom endpoint. The same JSON payload is POSTed there.
+4. **Optional webhook:** set `LEADS_WEBHOOK_URL` to a CRM, Zapier, Make, or custom endpoint. The same JSON payload is POSTed there after the lead is saved. If the webhook fails, the homeowner still sees success and the failure is logged with the lead ID only.
 
 To read saved Blob leads, set `LEADS_EXPORT_SECRET` and call `GET /api/leads/export` with `Authorization: Bearer <secret>`. The response is JSON. Pass `cursor` from the previous response while `hasMore` is true. You can also list the private `leads/` prefix in the Vercel Blob dashboard. Do not put the export secret in client code.
 

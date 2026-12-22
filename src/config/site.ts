@@ -13,6 +13,11 @@ export const site = {
     "Placeholder contact details. Replace the phone number, email, and any address before launch.",
 } as const;
 
+// 555-01xx numbers and example.com addresses are reserved for fictional use.
+// Structured data leaves the phone and email out until real ones are set above.
+export const hasRealPhone = !/^\+1\d{3}55501\d{2}$/.test(site.phoneTel);
+export const hasRealEmail = !/@example\.(com|org|net)$/i.test(site.email);
+
 export const analytics = {
   gtmId: process.env.NEXT_PUBLIC_GTM_ID?.trim() ?? "",
   ga4Id: process.env.NEXT_PUBLIC_GA4_ID?.trim() ?? "",

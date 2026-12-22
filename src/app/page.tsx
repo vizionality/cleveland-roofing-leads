@@ -223,7 +223,6 @@ export default function HomePage() {
               <h3>
                 Call <a href={`tel:${site.phoneTel}`}>{site.phoneDisplay}</a>
               </h3>
-              <p>Placeholder number. Swap in the live tracking number before ads go live.</p>
             </article>
           </div>
         </div>

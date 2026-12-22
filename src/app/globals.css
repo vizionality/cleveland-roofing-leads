@@ -140,6 +140,8 @@ button, input, textarea, select { font: inherit; }
   text-transform: uppercase;
   margin: 0 0 10px;
 }
+/* The orange is too light to read on white, gray, and cream. */
+:where(.section) .eyebrow { color: var(--red); }
 .hero h1, .section h2, .page-hero h1 {
   margin: 0 0 14px;
   line-height: 1.12;

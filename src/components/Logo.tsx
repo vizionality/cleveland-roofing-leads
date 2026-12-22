@@ -14,7 +14,8 @@ export function Logo({
       alt="Cleveland Home Roofing"
       width={variant === "nav" ? 435 : 512}
       height={variant === "nav" ? 382 : 512}
-      priority
+      sizes={variant === "nav" ? "93px" : "112px"}
+      priority={variant === "nav"}
     />
   );
 }

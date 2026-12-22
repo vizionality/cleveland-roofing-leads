@@ -96,11 +96,7 @@ export function LeadForm({
       if (!response.ok || !result.ok) {
         throw new Error(result.error || "Could not send your request.");
       }
-      pushLeadEvent({
-        form_source: source,
-        zip: form.zip,
-        issue: form.issue,
-      });
+      pushLeadEvent();
       setStatus("done");
     } catch (err) {
       setStatus("idle");

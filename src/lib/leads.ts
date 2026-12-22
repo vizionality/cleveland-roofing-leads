@@ -4,6 +4,7 @@ import { sql } from "@/lib/db";
 import { blobStoreConfigured, saveLeadToBlob } from "@/lib/leadBlob";
 import { leadEmailConfig, leadEmailPayload, type LeadEmailConfig } from "@/lib/leadEmail";
 import { isPhoneNumber, leadFieldLimits } from "@/lib/leadLimits";
+import type { PhoneCall } from "@/lib/retell";
 
 export { leadFieldLimits };
 
@@ -29,6 +30,8 @@ export type LeadRecord = {
   fbclid: string;
   referrer: string;
   landingPage: string;
+  // Only on leads from the phone assistant.
+  phoneCall?: PhoneCall;
 };
 
 export interface LeadStore {
@@ -49,12 +52,12 @@ class DatabaseLeadStore implements LeadStore {
       `insert into leads (
         id, created_at, name, phone, zip, email, issue, details, source, page,
         utm_source, utm_medium, utm_campaign, utm_term, utm_content, gclid, referrer, landing_page,
-        gbraid, wbraid, fbclid
+        gbraid, wbraid, fbclid, phone_call
       ) values (
         $1, $2, $3, $4, $5, $6, $7, $8, $9, $10,
         $11, $12, $13, $14, $15, $16, $17, $18,
-        $19, $20, $21
-      )`,
+        $19, $20, $21, $22
+      ) on conflict (id) do nothing`,
       [
         lead.id,
         lead.createdAt,
@@ -77,6 +80,7 @@ class DatabaseLeadStore implements LeadStore {
         lead.gbraid,
         lead.wbraid,
         lead.fbclid,
+        lead.phoneCall ? JSON.stringify(lead.phoneCall) : null,
       ],
     );
   }
@@ -111,6 +115,8 @@ function logForwardFailure(channel: string, lead: LeadRecord, error: unknown) {
 class WebhookLeadStore implements LeadStore {
   constructor(private url: string) {}
   async save(lead: LeadRecord) {
+    // The webhook may pass leads on, so callers who did not agree to share are left out.
+    if (lead.phoneCall && !lead.phoneCall.okToShare) return;
     const response = await fetch(this.url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },

@@ -52,6 +52,7 @@ Next.js 15 App Router, React 19, TypeScript, plain CSS in `src/app/globals.css`.
 | Page hero and form | `src/components/PageHero.tsx`, `src/components/LeadForm.tsx` |
 | Search: matching, index, header panel | `src/lib/search.ts`, `src/lib/searchIndex.ts`, `src/components/SearchPanel.tsx` |
 | Metadata and JSON-LD | `src/lib/seo.ts`, `src/lib/schema.ts` |
+| Phone leads from Retell | `src/lib/retell.ts`, `src/app/api/retell/route.ts` |
 | Lead validation and storage | `src/lib/leads.ts`, `src/lib/leadLimits.ts`, `src/lib/leadBlob.ts`, `src/lib/leadEmail.ts` |
 
 `README.md` covers setup in more detail. `IMAGES.md` lists the source and license of every photo. Update it whenever you add or replace one.
@@ -81,7 +82,7 @@ The design follows the original landing template: same colors, style, and sectio
 
 - Don't invent reviews, ratings, license numbers, years in business, or a street address.
 - Don't add LocalBusiness markup until there is a real address.
-- Don't invent GTM or GA4 IDs. Leave them blank until the owner supplies them.
+- The GTM container is `GTM-KN54ZDJX`. GA4 runs inside it, so never load the GA4 ID separately or visits are counted twice. Never send lead details to analytics.
 - The phone (216) 500-7400 is real, and an AI assistant answers it. The email hello@example.com is a placeholder. Replace it only with a real address from the owner.
 - The home page has no review section. Add one back only with real reviews from the owner. The review card styles are still in `globals.css`.
 - Each local page has its own copy, FAQs, and structure. Don't turn them into copies of each other, because Google penalizes duplicate content.
@@ -107,6 +108,7 @@ The design follows the original landing template: same colors, style, and sectio
 - The form must also work without JavaScript: it posts to the same API, then shows `/request/sent` or `/request/problem` (both noindex, and left out of the sitemap).
 - **On Vercel:** each lead is a private JSON object under `leads/` in the private Blob store `cleveland-home-roofing-leads`. The form must report success only after the lead is saved durably.
 - **Locally:** leads go to `data/leads.jsonl` and a local database in `.pglite/`. Both are gitignored.
+- **Phone leads:** Retell posts each call to `/api/retell`, signed with `RETELL_WEBHOOK_API_KEY`. They are saved and emailed like form leads. If `phoneCall.okToShare` is false, never send the lead to a contractor or any outside service. The field names must match the Retell agent's Post Call Extraction fields.
 - **Reading saved leads:** `GET /api/leads/export` with `Authorization: Bearer <LEADS_EXPORT_SECRET>`. Ask the owner for the secret if you need it. Never commit it or use it in client code.
 - Leads are real people's contact details. Don't paste them into commits, PRs, issues, or logs. Don't send test submissions to the live site without asking.
 
@@ -117,11 +119,13 @@ See `.env.example`. Put local values in `.env.local`, which is gitignored.
 | Variable | Purpose |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Defaults to https://clevelandhomeroofing.com |
-| `NEXT_PUBLIC_GTM_ID`, `NEXT_PUBLIC_GA4_ID` | Blank for now. GA4 loads directly only when GTM is not set |
+| `NEXT_PUBLIC_GTM_ID` | `GTM-KN54ZDJX`, set in Vercel for production only. Leave blank locally |
+| `NEXT_PUBLIC_GA4_ID` | Leave blank. GA4 runs inside the GTM container |
 | `BLOB_READ_WRITE_TOKEN`, `BLOB_STORE_ID` | Set by Vercel |
 | `LEADS_EXPORT_SECRET` | Protects the lead export |
 | `LEADS_WEBHOOK_URL` | Optional: forwards each lead to a CRM, Zapier, or Make |
 | `RESEND_API_KEY`, `LEADS_EMAIL_TO`, `LEADS_EMAIL_FROM` | Optional: email each lead through Resend. Keep the real address out of the repo |
+| `RETELL_WEBHOOK_API_KEY` | Checks that phone leads really come from Retell. Without it, phone leads are not saved |
 | `DATABASE_URL` | Optional: also saves leads to Postgres |
 
 ## Still to do
@@ -130,6 +134,6 @@ Remove items as they are finished.
 
 - Replace the placeholder email (waiting on the owner)
 - Add a review section once there are real reviews (waiting on the owner)
-- Add GA4 and GTM (waiting on the IDs). Before turning them on, set GA4 to redact the `q` URL parameter and turn off its site search tracking, so search text is not stored
+- Confirm GA4 redacts the `q` URL parameter and its site search tracking is off, so search text is not stored
 - Verify the site in Google Search Console and Bing Webmaster Tools, and submit the sitemap
 - Review the privacy policy and terms

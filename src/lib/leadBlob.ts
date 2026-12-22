@@ -13,6 +13,8 @@ export async function saveLeadToBlob(lead: LeadRecord) {
   await put(pathname, JSON.stringify(lead), {
     access: "private",
     addRandomSuffix: false,
+    // Retell can send the same call twice.
+    allowOverwrite: Boolean(lead.phoneCall),
     contentType: "application/json",
     cacheControlMaxAge: 60,
   });

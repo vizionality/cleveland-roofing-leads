@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CtaBanner } from "@/components/CtaBanner";
 import { FaqSection } from "@/components/FaqSection";
 import { JsonLd } from "@/components/JsonLd";
-import { LeadForm } from "@/components/LeadForm";
+import { PageHero } from "@/components/PageHero";
 import { site } from "@/config/site";
 import { areas } from "@/data/areas";
 import { serviceAreaFaqs } from "@/data/faqs";
@@ -32,17 +31,15 @@ export default function ServiceAreaPage() {
           faqSchema(serviceAreaFaqs),
         ])}
       />
-      <section className="page-hero">
-        <div className="wrap">
-          <Breadcrumbs items={[{ href: "/", label: "Home" }, { href: "/service-area", label: "Service area" }]} />
-          <p className="eyebrow">Service area</p>
-          <h1>Greater Cleveland Roofing Requests</h1>
-          <p>
-            This site collects homeowner requests for roof repair, replacement, leaks, storm damage,
-            inspections, and gutters in Cleveland and nearby communities.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        crumbs={[{ href: "/", label: "Home" }, { href: "/service-area", label: "Service area" }]}
+        eyebrow="Service area"
+        title="Greater Cleveland Roofing Requests"
+        lead="This site collects homeowner requests for roof repair, replacement, leaks, storm damage, inspections, and gutters in Cleveland and nearby communities."
+        source="service-area"
+        secondaryHref="/services"
+        secondaryLabel="View Services"
+      />
 
       <section className="section">
         <div className="wrap about-grid">
@@ -176,12 +173,6 @@ export default function ServiceAreaPage() {
         title="Service area questions"
         intro="Answers about Cleveland, nearby suburbs, ZIP codes, and local roofing requests."
       />
-
-      <section className="section section-gray" id="request">
-        <div className="wrap area-form-wrap">
-          <LeadForm source="service-area" />
-        </div>
-      </section>
       <CtaBanner />
     </>
   );

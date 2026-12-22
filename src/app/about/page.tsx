@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CtaBanner } from "@/components/CtaBanner";
+import { HowItWorks } from "@/components/HowItWorks";
 import { JsonLd } from "@/components/JsonLd";
+import { PageHero } from "@/components/PageHero";
 import { SiteImage } from "@/components/SiteImage";
-import { LeadForm } from "@/components/LeadForm";
 import { breadcrumbSchema, graph } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
@@ -28,17 +28,13 @@ export default function AboutPage() {
           ]),
         ])}
       />
-      <section className="page-hero">
-        <div className="wrap">
-          <Breadcrumbs items={[{ href: "/", label: "Home" }, { href: "/about", label: "About" }]} />
-          <p className="eyebrow">About</p>
-          <h1>A Cleveland Roofing Request Desk</h1>
-          <p>
-            Cleveland Home Roofing helps homeowners ask for roof repair, replacement, leak, storm,
-            inspection, and gutter follow-up.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        crumbs={[{ href: "/", label: "Home" }, { href: "/about", label: "About" }]}
+        eyebrow="About"
+        title="A Cleveland Roofing Request Desk"
+        lead="Cleveland Home Roofing helps homeowners ask for roof repair, replacement, leak, storm, inspection, and gutter follow-up."
+        source="about"
+      />
       <section className="section">
         <div className="wrap split-grid">
           <div className="photo-round">
@@ -70,12 +66,31 @@ export default function AboutPage() {
               <Link href="/service-area">service area</Link> pages, or read the{" "}
               <Link href="/blog">Cleveland roofing guides</Link>.
             </p>
-            <div className="inner-form-wrap">
-              <LeadForm source="about" />
-            </div>
           </div>
         </div>
       </section>
+      <section className="section section-gray">
+        <div className="wrap about-grid">
+          <div>
+            <p className="eyebrow">What a request can cover</p>
+            <h2>Roof repair and replacement help from a local request desk.</h2>
+            <p className="muted">
+              Share what is happening with the roof. A local contractor can follow up about repair,
+              replacement, leak tracing, storm damage, inspections, or gutters for Cleveland and
+              nearby suburbs.
+            </p>
+          </div>
+          <div className="red-card">
+            <ul>
+              <li><span className="check">✓</span> Free estimate requests</li>
+              <li><span className="check">✓</span> Cleveland and nearby suburbs</li>
+              <li><span className="check">✓</span> Repair, leaks, and storm damage</li>
+              <li><span className="check">✓</span> Inspections and gutter issues</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <HowItWorks intro="The same short path used on the homepage applies when you start from the about page." />
       <CtaBanner />
     </>
   );

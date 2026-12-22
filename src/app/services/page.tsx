@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CtaBanner } from "@/components/CtaBanner";
 import { FaqSection } from "@/components/FaqSection";
 import { JsonLd } from "@/components/JsonLd";
+import { PageHero } from "@/components/PageHero";
 import { SiteImage } from "@/components/SiteImage";
-import { LeadForm } from "@/components/LeadForm";
 import { site } from "@/config/site";
 import { servicesIndexFaqs } from "@/data/faqs";
 import { services } from "@/data/services";
@@ -33,17 +32,15 @@ export default function ServicesPage() {
           faqSchema(servicesIndexFaqs),
         ])}
       />
-      <section className="page-hero">
-        <div className="wrap">
-          <Breadcrumbs items={[{ href: "/", label: "Home" }, { href: "/services", label: "Services" }]} />
-          <p className="eyebrow">Services</p>
-          <h1>Roofing Help for Cleveland Homes</h1>
-          <p>
-            Cleveland Home Roofing collects homeowner requests for roof repair, replacement, leaks,
-            storm damage, inspections, and gutters. Choose a service, then send the form.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        crumbs={[{ href: "/", label: "Home" }, { href: "/services", label: "Services" }]}
+        eyebrow="Services"
+        title="Roofing Help for Cleveland Homes"
+        lead="Cleveland Home Roofing collects homeowner requests for roof repair, replacement, leaks, storm damage, inspections, and gutters. Choose a service, then send the form."
+        source="services-index"
+        secondaryHref="/service-area"
+        secondaryLabel="Service Area"
+      />
       <section className="section">
         <div className="wrap">
           <p className="answer-first">
@@ -223,12 +220,6 @@ export default function ServicesPage() {
         title="Services questions"
         intro="Answers about choosing a Cleveland roofing service, combining issues, and sending a request."
       />
-
-      <section className="section section-gray" id="request">
-        <div className="wrap" style={{ maxWidth: 520 }}>
-          <LeadForm source="services-index" />
-        </div>
-      </section>
       <CtaBanner />
     </>
   );

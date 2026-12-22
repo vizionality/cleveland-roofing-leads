@@ -1,0 +1,49 @@
+import Link from "next/link";
+import { Breadcrumbs, type Crumb } from "@/components/Breadcrumbs";
+import { LeadForm } from "@/components/LeadForm";
+
+export function PageHero({
+  crumbs,
+  eyebrow,
+  title,
+  lead,
+  source,
+  defaultIssue,
+  secondaryHref = "/services",
+  secondaryLabel = "View Services",
+}: {
+  crumbs: Crumb[];
+  eyebrow: string;
+  title: string;
+  lead: string;
+  source: string;
+  defaultIssue?: string;
+  secondaryHref?: string;
+  secondaryLabel?: string;
+}) {
+  return (
+    <section className="hero-shell">
+      <div className="hero">
+        <div className="hero-grid">
+          <div>
+            <Breadcrumbs items={crumbs} />
+            <p className="eyebrow">{eyebrow}</p>
+            <h1>{title}</h1>
+            <p className="lead">{lead}</p>
+            <div className="hero-actions">
+              <a className="btn btn-primary" href="#request">
+                Request Service
+              </a>
+              <Link className="btn btn-dark" href={secondaryHref}>
+                {secondaryLabel}
+              </Link>
+            </div>
+          </div>
+          <div id="request">
+            <LeadForm source={source} defaultIssue={defaultIssue} />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

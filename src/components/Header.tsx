@@ -7,7 +7,8 @@ import { Logo } from "./Logo";
 
 export function Header() {
   const pathname = usePathname();
-  const quoteHref = pathname === "/" ? "/#request" : "/contact";
+  const onBlog = pathname === "/blog" || pathname.startsWith("/blog/");
+  const quoteHref = onBlog ? "/contact" : "#request";
 
   return (
     <header className="site-header">

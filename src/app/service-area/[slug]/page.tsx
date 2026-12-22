@@ -2,11 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AreaSections } from "@/components/AreaSections";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CtaBanner } from "@/components/CtaBanner";
 import { FaqSection } from "@/components/FaqSection";
 import { JsonLd } from "@/components/JsonLd";
-import { LeadForm } from "@/components/LeadForm";
+import { PageHero } from "@/components/PageHero";
 import { site } from "@/config/site";
 import { areas, getArea } from "@/data/areas";
 import { breadcrumbSchema, faqSchema, graph, organizationSchema } from "@/lib/schema";
@@ -36,14 +35,6 @@ export default async function AreaDetailPage({ params }: Props) {
   const area = getArea(slug);
   if (!area) notFound();
 
-  const form = (
-    <section className="section section-gray" id="request">
-      <div className="wrap area-form-wrap">
-        <LeadForm source={`area-${area.slug}`} />
-      </div>
-    </section>
-  );
-
   return (
     <>
       <JsonLd
@@ -67,20 +58,19 @@ export default async function AreaDetailPage({ params }: Props) {
           faqSchema(area.faqs),
         ])}
       />
-      <section className="page-hero">
-        <div className="wrap">
-          <Breadcrumbs
-            items={[
-              { href: "/", label: "Home" },
-              { href: "/service-area", label: "Service area" },
-              { href: `/service-area/${area.slug}`, label: area.name },
-            ]}
-          />
-          <p className="eyebrow">{area.eyebrow}</p>
-          <h1>{area.h1}</h1>
-          <p>{area.hero}</p>
-        </div>
-      </section>
+      <PageHero
+        crumbs={[
+          { href: "/", label: "Home" },
+          { href: "/service-area", label: "Service area" },
+          { href: `/service-area/${area.slug}`, label: area.name },
+        ]}
+        eyebrow={area.eyebrow}
+        title={area.h1}
+        lead={area.hero}
+        source={`area-${area.slug}`}
+        secondaryHref="/service-area"
+        secondaryLabel="Service Area"
+      />
       <section className="section">
         <div className="wrap about-grid">
           <div>
@@ -102,7 +92,6 @@ export default async function AreaDetailPage({ params }: Props) {
           </div>
         </div>
       </section>
-      {area.form === "inline" ? form : null}
       <AreaSections sections={area.sections} />
       <section className="section section-gray">
         <div className="wrap">
@@ -142,7 +131,6 @@ export default async function AreaDetailPage({ params }: Props) {
         title={`${area.name} roofing questions`}
         intro={`Local answers for homeowners requesting roofing help in ${area.name}.`}
       />
-      {area.form === "end" ? form : null}
       <CtaBanner />
     </>
   );

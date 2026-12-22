@@ -386,9 +386,12 @@ button, input, textarea, select { font: inherit; }
 .crumbs li:not(:last-child)::after { content: "/"; margin-left: 6px; color: #bdbdbd; }
 .crumbs a { color: var(--red); text-decoration: none; }
 .crumbs span { color: #333; }
-.page-hero .crumbs a { color: #f0c2bb; }
-.page-hero .crumbs span { color: #fff; }
-.page-hero .crumbs li:not(:last-child)::after { color: #bdbdbd; }
+.page-hero .crumbs a,
+.hero .crumbs a { color: #f0c2bb; }
+.page-hero .crumbs span,
+.hero .crumbs span { color: #fff; }
+.page-hero .crumbs li:not(:last-child)::after,
+.hero .crumbs li:not(:last-child)::after { color: #bdbdbd; }
 .prose .related-links { padding-left: 0; }
 .answer-first {
   font-size: 18px;

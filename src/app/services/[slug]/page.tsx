@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CtaBanner } from "@/components/CtaBanner";
 import { FaqSection } from "@/components/FaqSection";
+import { HowItWorks } from "@/components/HowItWorks";
 import { JsonLd } from "@/components/JsonLd";
+import { PageHero } from "@/components/PageHero";
 import { SiteImage } from "@/components/SiteImage";
-import { LeadForm } from "@/components/LeadForm";
 import { serviceFaqs } from "@/data/faqs";
 import { getService, services } from "@/data/services";
 import { breadcrumbSchema, faqSchema, graph, organizationSchema } from "@/lib/schema";
@@ -86,20 +86,20 @@ export default async function ServicePage({ params }: Props) {
           faqSchema(faqs),
         ])}
       />
-      <section className="page-hero">
-        <div className="wrap">
-          <Breadcrumbs
-            items={[
-              { href: "/", label: "Home" },
-              { href: "/services", label: "Services" },
-              { href: `/services/${service.slug}`, label: service.title },
-            ]}
-          />
-          <p className="eyebrow">{service.eyebrow}</p>
-          <h1>{service.title} in Cleveland</h1>
-          <p>{service.summary}</p>
-        </div>
-      </section>
+      <PageHero
+        crumbs={[
+          { href: "/", label: "Home" },
+          { href: "/services", label: "Services" },
+          { href: `/services/${service.slug}`, label: service.title },
+        ]}
+        eyebrow={service.eyebrow}
+        title={`${service.title} in Cleveland`}
+        lead={service.summary}
+        source={`service-${service.slug}`}
+        defaultIssue={service.formIssue}
+        secondaryHref="/services"
+        secondaryLabel="All Services"
+      />
       <section className="section">
         <div className="wrap split-grid">
           <div className="photo-round">
@@ -124,12 +124,12 @@ export default async function ServicePage({ params }: Props) {
                 <li key={item.href}><Link href={item.href}>{item.label}</Link></li>
               ))}
             </ul>
-            <div className="inner-form-wrap">
-              <LeadForm source={`service-${service.slug}`} defaultIssue={service.formIssue} />
-            </div>
           </div>
         </div>
       </section>
+      <HowItWorks
+        intro={`A short path to request ${service.title.toLowerCase()} help for a Cleveland home.`}
+      />
       <FaqSection
         items={faqs}
         title={`${service.title} questions`}

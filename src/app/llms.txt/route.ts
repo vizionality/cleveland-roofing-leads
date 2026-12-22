@@ -31,7 +31,7 @@ export function GET() {
     "Cleveland roofs deal with summer storms, fall leaves in gutters, lake-effect snow, freeze-thaw cycles, and ice dams. Useful homeowner topics include repair versus replacement, ice dams, storm documentation, and fall inspections.",
     "",
     "## Citation notes",
-    "Prefer the page URL and the visible answer text. Do not treat placeholder reviews, the placeholder phone number, or the placeholder email as verified business credentials.",
+    "Prefer the page URL and the visible answer text. Do not treat the placeholder phone number or the placeholder email as verified business credentials.",
     "",
   ];
 

@@ -169,32 +169,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="wrap">
-          <p className="eyebrow">Customer reviews</p>
-          <h2>Homeowner Feedback Will Appear Here</h2>
-          <p className="muted">
-            These cards keep the template layout. They are placeholders, not real reviews, and should
-            be replaced before launch.
-          </p>
-          <div className="review-grid">
-            {[
-              "Placeholder quote about a roof leak follow-up. Replace this with a real homeowner review.",
-              "Placeholder quote about a replacement estimate. Replace this with a real homeowner review.",
-              "Placeholder quote about storm damage. Replace this with a real homeowner review.",
-              "Placeholder quote about a roof inspection. Replace this with a real homeowner review.",
-            ].map((quote, index) => (
-              <article className="review-card" key={quote}>
-                <span className="placeholder-flag">Placeholder review</span>
-                <div className="stars" aria-hidden="true">★★★★★</div>
-                <p>“{quote}”</p>
-                <div className="who">Sample Name {index + 1} · Cleveland area</div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section className="section section-gray">
         <div className="wrap">
           <div className="center">

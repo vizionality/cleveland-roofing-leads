@@ -2,6 +2,7 @@ import { mkdir, appendFile } from "node:fs/promises";
 import path from "node:path";
 import { sql } from "@/lib/db";
 import { blobStoreConfigured, saveLeadToBlob } from "@/lib/leadBlob";
+import { leadEmailConfig, leadEmailPayload, type LeadEmailConfig } from "@/lib/leadEmail";
 import { leadFieldLimits } from "@/lib/leadLimits";
 
 export { leadFieldLimits };
@@ -79,24 +80,24 @@ class BlobLeadStore implements LeadStore {
   }
 }
 
-const WEBHOOK_TIMEOUT_MS = 5000;
+const FORWARD_TIMEOUT_MS = 5000;
 
-class WebhookStatusError extends Error {
+class ForwardStatusError extends Error {
   constructor(readonly status: number) {
-    super("Lead webhook rejected the submission");
+    super("Lead forwarding was rejected");
   }
 }
 
 // Log only the random lead ID and the kind of failure. Error messages and
-// response bodies can contain the webhook URL or the homeowner's details.
-function logWebhookFailure(lead: LeadRecord, error: unknown) {
+// response bodies can contain the webhook URL, email address, or the homeowner's details.
+function logForwardFailure(channel: string, lead: LeadRecord, error: unknown) {
   const reason =
-    error instanceof WebhookStatusError
+    error instanceof ForwardStatusError
       ? `HTTP ${error.status}`
       : error instanceof Error
         ? error.name
         : "unknown error";
-  console.error(`Lead webhook failed after the lead was saved. leadId=${lead.id} reason=${reason}`);
+  console.error(`Lead ${channel} failed after the lead was saved. leadId=${lead.id} reason=${reason}`);
 }
 
 class WebhookLeadStore implements LeadStore {
@@ -106,10 +107,30 @@ class WebhookLeadStore implements LeadStore {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(lead),
-      signal: AbortSignal.timeout(WEBHOOK_TIMEOUT_MS),
+      signal: AbortSignal.timeout(FORWARD_TIMEOUT_MS),
     });
     if (!response.ok) {
-      throw new WebhookStatusError(response.status);
+      throw new ForwardStatusError(response.status);
+    }
+  }
+}
+
+class EmailLeadStore implements LeadStore {
+  constructor(private config: LeadEmailConfig) {}
+  async save(lead: LeadRecord) {
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${this.config.apiKey}`,
+        "Content-Type": "application/json",
+        "Idempotency-Key": lead.id,
+        "User-Agent": "cleveland-roofing-leads",
+      },
+      body: JSON.stringify(leadEmailPayload(lead, this.config)),
+      signal: AbortSignal.timeout(FORWARD_TIMEOUT_MS),
+    });
+    if (!response.ok) {
+      throw new ForwardStatusError(response.status);
     }
   }
 }
@@ -117,18 +138,18 @@ class WebhookLeadStore implements LeadStore {
 class CompositeLeadStore implements LeadStore {
   constructor(
     private durableStores: LeadStore[],
-    private webhook?: LeadStore,
+    private forwards: { channel: string; store: LeadStore }[],
   ) {}
   async save(lead: LeadRecord) {
     for (const store of this.durableStores) {
       await store.save(lead);
     }
-    // The lead is already saved, so a webhook failure must not fail the request.
-    try {
-      await this.webhook?.save(lead);
-    } catch (error) {
-      logWebhookFailure(lead, error);
-    }
+    // The lead is already saved, so a forwarding failure must not fail the request.
+    await Promise.all(
+      this.forwards.map(({ channel, store }) =>
+        store.save(lead).catch((error: unknown) => logForwardFailure(channel, lead, error)),
+      ),
+    );
   }
 }
 
@@ -154,7 +175,11 @@ export function getLeadStore(): LeadStore {
   }
 
   const webhook = process.env.LEADS_WEBHOOK_URL?.trim();
-  return new CompositeLeadStore(stores, webhook ? new WebhookLeadStore(webhook) : undefined);
+  const email = leadEmailConfig();
+  return new CompositeLeadStore(stores, [
+    ...(webhook ? [{ channel: "webhook", store: new WebhookLeadStore(webhook) }] : []),
+    ...(email ? [{ channel: "email", store: new EmailLeadStore(email) }] : []),
+  ]);
 }
 
 function readField(body: Record<string, unknown>, key: keyof typeof leadFieldLimits, fallback = "") {

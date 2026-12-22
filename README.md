@@ -42,6 +42,7 @@ Each valid form POST to `/api/leads` is validated and saved.
 2. **Vercel:** when `BLOB_READ_WRITE_TOKEN` or `BLOB_STORE_ID` is set, each lead is saved as a private JSON object under `leads/`. A submission succeeds only after that durable save.
 3. **Postgres:** if `DATABASE_URL` is set, the lead is also saved there.
 4. **Optional webhook:** set `LEADS_WEBHOOK_URL` to a CRM, Zapier, Make, or custom endpoint. The same JSON payload is POSTed there after the lead is saved. If the webhook fails, the homeowner still sees success and the failure is logged with the lead ID only.
+5. **Optional email:** set `RESEND_API_KEY` and `LEADS_EMAIL_TO` to email each saved lead through [Resend](https://resend.com). Email failures are handled like webhook failures. Without `LEADS_EMAIL_FROM`, Resend's test sender is used, which only delivers to the Resend account's own address.
 
 To read saved Blob leads, set `LEADS_EXPORT_SECRET` and call `GET /api/leads/export` with `Authorization: Bearer <secret>`. The response is JSON. Pass `cursor` from the previous response while `hasMore` is true. You can also list the private `leads/` prefix in the Vercel Blob dashboard. Do not put the export secret in client code.
 
@@ -60,14 +61,14 @@ Leave both IDs blank until real values exist.
 
 ## SEO and GEO
 
-The site publishes unique titles, meta descriptions, canonical URLs, Open Graph tags, a sitemap, and JSON-LD for the organization, website, services, articles, breadcrumbs, and FAQs. `/llms.txt` summarizes the site for AI answer engines. Placeholder phone, email, and reviews are labeled as placeholders and are not marked up as ratings.
+The site publishes unique titles, meta descriptions, canonical URLs, Open Graph tags, a sitemap, and JSON-LD for the organization, website, services, articles, breadcrumbs, and FAQs. `/llms.txt` summarizes the site for AI answer engines. The placeholder phone and email are left out of the structured data until real ones are set in `src/config/site.ts`.
 
 Canonical tags, the sitemap, robots.txt, and llms.txt default to `https://clevelandhomeroofing.com`. Set `NEXT_PUBLIC_SITE_URL` only if the live site uses a different host.
 
 ## What David needs to supply
 
 - Live phone number and email in `src/config/site.ts`
-- Real reviews to replace the placeholder cards
+- Real reviews, if you want a review section on the home page (the placeholder cards were removed)
 - `NEXT_PUBLIC_GTM_ID` and/or `NEXT_PUBLIC_GA4_ID`
 - `LEADS_WEBHOOK_URL` or another persistent lead destination
 - Final privacy policy and terms review

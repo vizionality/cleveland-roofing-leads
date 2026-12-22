@@ -51,7 +51,7 @@ Next.js 15 App Router, React 19, TypeScript, plain CSS in `src/app/globals.css`.
 | FAQs | `src/data/faqs.ts` |
 | Page hero and form | `src/components/PageHero.tsx`, `src/components/LeadForm.tsx` |
 | Metadata and JSON-LD | `src/lib/seo.ts`, `src/lib/schema.ts` |
-| Lead validation and storage | `src/lib/leads.ts`, `src/lib/leadLimits.ts`, `src/lib/leadBlob.ts` |
+| Lead validation and storage | `src/lib/leads.ts`, `src/lib/leadLimits.ts`, `src/lib/leadBlob.ts`, `src/lib/leadEmail.ts` |
 
 `README.md` covers setup in more detail. `IMAGES.md` lists the source and license of every photo. Update it whenever you add or replace one.
 
@@ -110,6 +110,7 @@ See `.env.example`. Put local values in `.env.local`, which is gitignored.
 | `BLOB_READ_WRITE_TOKEN`, `BLOB_STORE_ID` | Set by Vercel |
 | `LEADS_EXPORT_SECRET` | Protects the lead export |
 | `LEADS_WEBHOOK_URL` | Optional: forwards each lead to a CRM, Zapier, or Make |
+| `RESEND_API_KEY`, `LEADS_EMAIL_TO`, `LEADS_EMAIL_FROM` | Optional: email each lead through Resend. Keep the real address out of the repo |
 | `DATABASE_URL` | Optional: also saves leads to Postgres |
 
 ## Still to do

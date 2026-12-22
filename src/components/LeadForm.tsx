@@ -2,6 +2,7 @@
 
 import { FormEvent, useMemo, useState } from "react";
 import { site } from "@/config/site";
+import { leadFieldLimits } from "@/lib/leadLimits";
 import { getTracking, pushLeadEvent } from "@/lib/tracking";
 
 type Props = {
@@ -55,6 +56,17 @@ export function LeadForm({
     event.preventDefault();
     if (form.name.trim().length < 2) {
       setError("Please enter your full name.");
+      return;
+    }
+    if (
+      form.name.trim().length > leadFieldLimits.name ||
+      form.phone.trim().length > leadFieldLimits.phone ||
+      form.zip.trim().length > leadFieldLimits.zip ||
+      form.email.trim().length > leadFieldLimits.email ||
+      form.issue.trim().length > leadFieldLimits.issue ||
+      form.details.trim().length > leadFieldLimits.details
+    ) {
+      setError("One of the form fields is too long.");
       return;
     }
     if (!phoneOk) {
@@ -127,6 +139,7 @@ export function LeadForm({
           <input
             tabIndex={-1}
             autoComplete="off"
+            maxLength={leadFieldLimits.company}
             value={form.company}
             onChange={(e) => update("company", e.target.value)}
           />
@@ -138,6 +151,7 @@ export function LeadForm({
           id={`${source}-name`}
           name="name"
           autoComplete="name"
+          maxLength={leadFieldLimits.name}
           value={form.name}
           onChange={(e) => update("name", e.target.value)}
         />
@@ -150,6 +164,7 @@ export function LeadForm({
             name="phone"
             autoComplete="tel"
             inputMode="tel"
+            maxLength={leadFieldLimits.phone}
             value={form.phone}
             onChange={(e) => update("phone", e.target.value)}
           />
@@ -161,6 +176,7 @@ export function LeadForm({
             name="zip"
             autoComplete="postal-code"
             inputMode="numeric"
+            maxLength={leadFieldLimits.zip}
             placeholder="44113"
             value={form.zip}
             onChange={(e) => update("zip", e.target.value)}
@@ -189,6 +205,7 @@ export function LeadForm({
           name="email"
           type="email"
           autoComplete="email"
+          maxLength={leadFieldLimits.email}
           value={form.email}
           onChange={(e) => update("email", e.target.value)}
         />

@@ -1,6 +1,9 @@
 import { mkdir, appendFile } from "node:fs/promises";
 import path from "node:path";
 import { sql } from "@/lib/db";
+import { leadFieldLimits } from "@/lib/leadLimits";
+
+export { leadFieldLimits };
 
 export type LeadRecord = {
   id: string;
@@ -101,14 +104,46 @@ export function getLeadStore(): LeadStore {
   return new CompositeLeadStore(stores);
 }
 
+function readField(body: Record<string, unknown>, key: keyof typeof leadFieldLimits, fallback = "") {
+  const value = String(body[key] ?? fallback).trim();
+  if (value.length > leadFieldLimits[key]) {
+    return { error: "One of the form fields is too long." };
+  }
+  return { value };
+}
+
 export function validateLeadInput(body: Record<string, unknown>) {
-  const name = String(body.name ?? "").trim();
-  const phone = String(body.phone ?? "").trim();
-  const zip = String(body.zip ?? "").trim();
-  const email = String(body.email ?? "").trim();
-  const issue = String(body.issue ?? "").trim();
-  const details = String(body.details ?? "").trim();
-  const company = String(body.company ?? "").trim();
+  const fields = {
+    name: readField(body, "name"),
+    phone: readField(body, "phone"),
+    zip: readField(body, "zip"),
+    email: readField(body, "email"),
+    issue: readField(body, "issue"),
+    details: readField(body, "details"),
+    company: readField(body, "company"),
+    source: readField(body, "source", "unknown"),
+    page: readField(body, "page"),
+    utmSource: readField(body, "utmSource"),
+    utmMedium: readField(body, "utmMedium"),
+    utmCampaign: readField(body, "utmCampaign"),
+    utmTerm: readField(body, "utmTerm"),
+    utmContent: readField(body, "utmContent"),
+    gclid: readField(body, "gclid"),
+    referrer: readField(body, "referrer"),
+    landingPage: readField(body, "landingPage"),
+  };
+
+  for (const field of Object.values(fields)) {
+    if ("error" in field && field.error) return { error: field.error };
+  }
+
+  const name = fields.name.value ?? "";
+  const phone = fields.phone.value ?? "";
+  const zip = fields.zip.value ?? "";
+  const email = fields.email.value ?? "";
+  const issue = fields.issue.value ?? "";
+  const details = fields.details.value ?? "";
+  const company = fields.company.value ?? "";
 
   if (company) return { error: "Rejected" };
   if (name.length < 2) return { error: "Please enter your full name." };
@@ -127,16 +162,16 @@ export function validateLeadInput(body: Record<string, unknown>) {
       email,
       issue,
       details,
-      source: String(body.source ?? "unknown").slice(0, 80),
-      page: String(body.page ?? "").slice(0, 200),
-      utmSource: String(body.utmSource ?? "").slice(0, 120),
-      utmMedium: String(body.utmMedium ?? "").slice(0, 120),
-      utmCampaign: String(body.utmCampaign ?? "").slice(0, 120),
-      utmTerm: String(body.utmTerm ?? "").slice(0, 120),
-      utmContent: String(body.utmContent ?? "").slice(0, 120),
-      gclid: String(body.gclid ?? "").slice(0, 200),
-      referrer: String(body.referrer ?? "").slice(0, 400),
-      landingPage: String(body.landingPage ?? "").slice(0, 400),
+      source: fields.source.value || "unknown",
+      page: fields.page.value ?? "",
+      utmSource: fields.utmSource.value ?? "",
+      utmMedium: fields.utmMedium.value ?? "",
+      utmCampaign: fields.utmCampaign.value ?? "",
+      utmTerm: fields.utmTerm.value ?? "",
+      utmContent: fields.utmContent.value ?? "",
+      gclid: fields.gclid.value ?? "",
+      referrer: fields.referrer.value ?? "",
+      landingPage: fields.landingPage.value ?? "",
     },
   };
 }

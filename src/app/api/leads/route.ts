@@ -1,10 +1,27 @@
 import { NextResponse } from "next/server";
 import { getLeadStore, validateLeadInput, type LeadRecord } from "@/lib/leads";
 
+const MAX_LEAD_BODY_BYTES = 4096;
+
 export async function POST(request: Request) {
+  const contentLength = Number(request.headers.get("content-length") ?? "0");
+  if (Number.isFinite(contentLength) && contentLength > MAX_LEAD_BODY_BYTES) {
+    return NextResponse.json({ ok: false, error: "Request is too large." }, { status: 413 });
+  }
+
+  let raw = "";
+  try {
+    raw = await request.text();
+  } catch {
+    return NextResponse.json({ ok: false, error: "Invalid request." }, { status: 400 });
+  }
+  if (raw.length > MAX_LEAD_BODY_BYTES) {
+    return NextResponse.json({ ok: false, error: "Request is too large." }, { status: 413 });
+  }
+
   let body: Record<string, unknown>;
   try {
-    body = (await request.json()) as Record<string, unknown>;
+    body = JSON.parse(raw) as Record<string, unknown>;
   } catch {
     return NextResponse.json({ ok: false, error: "Invalid request." }, { status: 400 });
   }

@@ -35,7 +35,7 @@ export default function ServicesPage() {
           <p className="eyebrow">Services</p>
           <h1>Roofing Help for Cleveland Homes</h1>
           <p>
-            Cleveland Roofing Pros collects homeowner requests for roof repair, replacement, leaks,
+            Cleveland Home Roofing collects homeowner requests for roof repair, replacement, leaks,
             storm damage, inspections, and gutters. Choose a service, then send the form.
           </p>
         </div>

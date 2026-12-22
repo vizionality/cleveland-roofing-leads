@@ -1,8 +1,8 @@
 export const site = {
-  name: "Cleveland Roofing Pros",
-  shortName: "CRP",
+  name: "Cleveland Home Roofing",
+  shortName: "CHR",
   tagline: "Roof repair, replacement, and storm help for Cleveland homeowners.",
-  domainHint: "clevelandroofingpros.example",
+  domainHint: "clevelandhomeroofing.com",
   phoneDisplay: "(216) 555-0148",
   phoneTel: "+12165550148",
   email: "hello@example.com",

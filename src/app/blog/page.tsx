@@ -50,7 +50,7 @@ export default function BlogIndexPage() {
                 <div className="body">
                   <h2>{post.title}</h2>
                   <p className="meta-line">
-                    <time dateTime={post.date}>{post.date}</time> · Cleveland Roofing Pros
+                    <time dateTime={post.date}>{post.date}</time> · Cleveland Home Roofing
                   </p>
                   <p>{post.description}</p>
                 </div>

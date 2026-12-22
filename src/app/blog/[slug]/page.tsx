@@ -91,7 +91,7 @@ export default async function BlogPostPage({ params }: Props) {
         <div className="wrap split-grid">
           <article className="prose">
             <p className="meta-line">
-              By Cleveland Roofing Pros · Published <time dateTime={post.date}>{post.date}</time> · Updated{" "}
+              By Cleveland Home Roofing · Published <time dateTime={post.date}>{post.date}</time> · Updated{" "}
               <time dateTime="2026-12-22">2026-12-22</time>
             </p>
             <p className="answer-first">{answer}</p>

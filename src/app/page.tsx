@@ -11,7 +11,7 @@ import { faqSchema, graph } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Cleveland Roof Repair and Replacement | Cleveland Roofing Pros",
+  title: "Cleveland Roof Repair and Replacement | Cleveland Home Roofing",
   description:
     "Request roof repair, replacement, leak, storm, inspection, and gutter help for Cleveland homes. Clear answers on ice dams, repair versus replacement, and local follow-up.",
   path: "/",
@@ -58,10 +58,10 @@ export default function HomePage() {
       <section className="section">
         <div className="wrap about-grid">
           <div>
-            <p className="eyebrow">About Cleveland Roofing Pros</p>
+            <p className="eyebrow">About Cleveland Home Roofing</p>
             <h2>Roof Repair and Replacement Help From a Local Request Desk.</h2>
               <p className="muted">
-              Cleveland Roofing Pros is a request desk for homeowners in Cleveland and nearby
+              Cleveland Home Roofing is a request desk for homeowners in Cleveland and nearby
               suburbs. Share what is happening with your roof, and a local contractor can follow up
               about <Link href="/services/roof-repair">repair</Link>,{" "}
               <Link href="/services/roof-replacement">replacement</Link>, leak tracing,{" "}

@@ -1,4 +1,4 @@
-# Cleveland Roofing Pros
+# Cleveland Home Roofing
 
 Lead-generation website for Cleveland, Ohio roofing. Homeowners can request repair, replacement, leak, storm, inspection, and gutter follow-up.
 
@@ -59,7 +59,7 @@ Leave both IDs blank until real values exist.
 
 The site publishes unique titles, meta descriptions, canonical URLs, Open Graph tags, a sitemap, and JSON-LD for the organization, website, services, articles, breadcrumbs, and FAQs. `/llms.txt` summarizes the site for AI answer engines. Placeholder phone, email, and reviews are labeled as placeholders and are not marked up as ratings.
 
-Set `NEXT_PUBLIC_SITE_URL` to the real production domain before launch. Canonical tags, the sitemap, robots.txt, and llms.txt use that value.
+Canonical tags, the sitemap, robots.txt, and llms.txt default to `https://clevelandhomeroofing.com`. Set `NEXT_PUBLIC_SITE_URL` only if the live site uses a different host.
 
 ## What David needs to supply
 
@@ -68,7 +68,7 @@ Set `NEXT_PUBLIC_SITE_URL` to the real production domain before launch. Canonica
 - `NEXT_PUBLIC_GTM_ID` and/or `NEXT_PUBLIC_GA4_ID`
 - `LEADS_WEBHOOK_URL` or another persistent lead destination
 - Final privacy policy and terms review
-- Production domain in `NEXT_PUBLIC_SITE_URL`
+- Confirm the live host is `https://clevelandhomeroofing.com`, or set `NEXT_PUBLIC_SITE_URL` if it differs
 - Google Search Console and Bing Webmaster Tools verification after the domain is live
 - A real street address only if the business wants LocalBusiness markup; none is invented here
 

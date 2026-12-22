@@ -2,8 +2,8 @@ export type FaqItem = { q: string; a: string };
 
 export const homeFaqs: FaqItem[] = [
   {
-    q: "What does Cleveland Roofing Pros do?",
-    a: "Cleveland Roofing Pros is a request desk for Cleveland homeowners. You describe a roof problem, and the request can be shared with a local roofing contractor for follow-up about repair, replacement, leaks, storm damage, inspections, or gutters. Sending the form does not hire a contractor.",
+    q: "What does Cleveland Home Roofing do?",
+    a: "Cleveland Home Roofing is a request desk for Cleveland homeowners. You describe a roof problem, and the request can be shared with a local roofing contractor for follow-up about repair, replacement, leaks, storm damage, inspections, or gutters. Sending the form does not hire a contractor.",
   },
   {
     q: "How do I know if I need a roof repair or a roof replacement?",

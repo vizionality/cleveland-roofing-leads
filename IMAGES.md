@@ -1,6 +1,6 @@
 # Image sources
 
-Photographs on this site are stored in `public/images/`. They are stock or documentary photos, not jobs, crews, or customers of Cleveland Roofing Pros. Images were resized and recompressed for the web.
+Photographs on this site are stored in `public/images/`. They are stock or documentary photos, not jobs, crews, or customers of Cleveland Home Roofing. Images were resized and recompressed for the web.
 
 ## Pexels License
 
@@ -48,4 +48,4 @@ Pexels photos are free to use, including commercially, under the [Pexels License
 
 ## Logo
 
-`public/logo.png` is the circular Cleveland Roofing Pros emblem supplied for this site. White margin around the circle was trimmed. Favicon files are derived from the same emblem.
+`public/logo.png` is the circular Cleveland Home Roofing emblem. It keeps the supplied circular style, colors, roof, and chimney, with the lettering updated to CLEVELAND / HOME ROOFING. Favicon files are derived from the same emblem.

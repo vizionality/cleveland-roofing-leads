@@ -9,7 +9,7 @@ export function organizationSchema() {
     url: getSiteUrl(),
     logo: absoluteUrl("/logo.png"),
     description:
-      "Cleveland Roofing Pros is a homeowner request desk for roof repair, replacement, leak, storm, inspection, and gutter follow-up in Cleveland and nearby suburbs.",
+      "Cleveland Home Roofing is a homeowner request desk for roof repair, replacement, leak, storm, inspection, and gutter follow-up in Cleveland and nearby suburbs.",
     areaServed: {
       "@type": "AdministrativeArea",
       name: "Greater Cleveland, Ohio",

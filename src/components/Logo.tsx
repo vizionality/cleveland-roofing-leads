@@ -5,7 +5,7 @@ export function Logo({ className }: { className?: string }) {
     <Image
       className={className}
       src="/logo.png"
-      alt="Cleveland Roofing Pros"
+      alt="Cleveland Home Roofing"
       width={512}
       height={512}
       priority

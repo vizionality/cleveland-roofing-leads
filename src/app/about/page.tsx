@@ -11,7 +11,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "About",
   description:
-    "Cleveland Roofing Pros is a homeowner request desk for roof repair, replacement, leak, storm, inspection, and gutter follow-up in Greater Cleveland.",
+    "Cleveland Home Roofing is a homeowner request desk for roof repair, replacement, leak, storm, inspection, and gutter follow-up in Greater Cleveland.",
   path: "/about",
   image: "/images/asphalt-roofer.jpg",
   imageAlt: "Roofer working on an asphalt shingle roof",
@@ -34,7 +34,7 @@ export default function AboutPage() {
           <p className="eyebrow">About</p>
           <h1>A Cleveland Roofing Request Desk</h1>
           <p>
-            Cleveland Roofing Pros helps homeowners ask for roof repair, replacement, leak, storm,
+            Cleveland Home Roofing helps homeowners ask for roof repair, replacement, leak, storm,
             inspection, and gutter follow-up.
           </p>
         </div>
@@ -46,7 +46,7 @@ export default function AboutPage() {
           </div>
           <div className="prose">
             <p className="answer-first">
-              Cleveland Roofing Pros is a website where homeowners request roofing follow-up. It is
+              Cleveland Home Roofing is a website where homeowners request roofing follow-up. It is
               not a claim of licenses, reviews, or a published street address.
             </p>
             <h2>What this site does</h2>

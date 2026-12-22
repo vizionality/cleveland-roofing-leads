@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
   description:
-    "Placeholder privacy policy for Cleveland Roofing Pros, covering lead-form details, campaign parameters, and analytics placeholders.",
+    "Placeholder privacy policy for Cleveland Home Roofing, covering lead-form details, campaign parameters, and analytics placeholders.",
   path: "/privacy",
 });
 

@@ -9,7 +9,7 @@ export function Header() {
   const pathname = usePathname();
   return (
     <header className="site-header">
-      <Link href="/" className="logo-link" aria-label="Cleveland Roofing Pros home">
+      <Link href="/" className="logo-link" aria-label="Cleveland Home Roofing home">
         <Logo />
       </Link>
       <nav className="nav" aria-label="Primary">

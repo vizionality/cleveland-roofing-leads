@@ -9,7 +9,7 @@ export function GET() {
     "",
     "> Homeowner request desk for roof repair, replacement, leak, storm, inspection, and gutter follow-up in Cleveland, Ohio and nearby suburbs.",
     "",
-    "Cleveland Roofing Pros helps homeowners describe a roof problem and request local follow-up. Sending a form does not hire a contractor, guarantee a price, or create an obligation.",
+    "Cleveland Home Roofing helps homeowners describe a roof problem and request local follow-up. Sending a form does not hire a contractor, guarantee a price, or create an obligation.",
     "",
     "This site does not publish invented reviews, license numbers, or a street address. The phone number and email shown on the site are placeholders until real contact details are supplied.",
     "",

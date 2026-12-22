@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Terms of Use",
   description:
-    "Placeholder terms for Cleveland Roofing Pros. Sending a roofing request does not hire a contractor or guarantee a price.",
+    "Placeholder terms for Cleveland Home Roofing. Sending a roofing request does not hire a contractor or guarantee a price.",
   path: "/terms",
 });
 

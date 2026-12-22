@@ -70,12 +70,34 @@ button, input, textarea, select { font: inherit; }
 
 .hero-shell { padding: 0 16px 8px; }
 .hero {
+  position: relative;
+  overflow: hidden;
   background-color: var(--charcoal);
-  background-image: url("/patterns/roof-tile.svg");
-  background-repeat: repeat;
-  background-size: 48px 48px;
   color: white;
   padding: 48px 28px;
+}
+.hero::before,
+.page-hero::before,
+.site-footer::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  background: url("/patterns/roof-watermark.png") no-repeat center / contain;
+  opacity: 0.034;
+}
+.hero::before {
+  width: 152%;
+  aspect-ratio: 2005 / 835;
+  height: auto;
+  left: -40%;
+  top: -46%;
+}
+.hero > *,
+.page-hero > *,
+.site-footer > * {
+  position: relative;
+  z-index: 1;
 }
 .hero-grid {
   width: min(var(--max), 100%);
@@ -363,13 +385,19 @@ button, input, textarea, select { font: inherit; }
 .cta-banner p { margin: 0 0 18px; }
 
 .site-footer {
+  position: relative;
+  overflow: hidden;
   background-color: var(--charcoal-deep);
-  background-image: url("/patterns/roof-tile.svg");
-  background-repeat: repeat;
-  background-size: 48px 48px;
   color: #ddd;
   margin: 0 16px 16px;
   padding: 36px 24px 28px;
+}
+.site-footer::before {
+  width: 118%;
+  aspect-ratio: 2005 / 835;
+  height: auto;
+  left: -22%;
+  top: -62%;
 }
 .footer-grid {
   width: min(var(--max), 100%);
@@ -392,12 +420,19 @@ button, input, textarea, select { font: inherit; }
 .footer-links a { color: #ddd; font-weight: 600; }
 
 .page-hero {
+  position: relative;
+  overflow: hidden;
   background-color: var(--charcoal);
-  background-image: url("/patterns/roof-tile.svg");
-  background-repeat: repeat;
-  background-size: 48px 48px;
   color: white;
   padding: 42px 0;
+}
+.page-hero::before {
+  width: 78%;
+  aspect-ratio: 2005 / 835;
+  height: auto;
+  right: -16%;
+  left: auto;
+  top: -48%;
 }
 .page-hero p { color: #d5d5d5; max-width: 62ch; }
 .prose h2 { margin-top: 28px; }
@@ -431,6 +466,21 @@ button, input, textarea, select { font: inherit; }
   }
   .review-grid { grid-template-columns: 1fr 1fr; }
   .hero { padding: 32px 18px; }
+  .hero::before {
+    width: 230%;
+    left: -62%;
+    top: -4%;
+  }
+  .page-hero::before {
+    width: 150%;
+    right: -34%;
+    top: -42%;
+  }
+  .site-footer::before {
+    width: 210%;
+    left: -48%;
+    top: -6%;
+  }
   .logo-link img, .logo-link svg { width: 108px; height: 108px; }
   .offer-bar { flex-direction: column; align-items: flex-start; }
   .nav-call { display: inline-flex; }

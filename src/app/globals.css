@@ -50,7 +50,7 @@ button, input, textarea, select { font: inherit; }
   padding: 18px 0 10px;
 }
 .logo-link { display: flex; justify-content: center; }
-.logo-link img, .logo-link svg { width: min(280px, 78vw); height: auto; }
+.logo-link img, .logo-link svg { width: 128px; height: 128px; }
 .nav {
   display: flex;
   justify-content: center;
@@ -378,7 +378,13 @@ button, input, textarea, select { font: inherit; }
   grid-template-columns: 1.3fr 1fr 1fr 1fr;
   gap: 24px;
 }
-.site-footer img { width: 210px; background: white; padding: 6px; }
+.site-footer img {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: #f4f4f4;
+  box-shadow: 0 0 0 3px #f4f4f4, 0 0 0 5px rgba(255, 255, 255, 0.28);
+}
 .site-footer a { color: var(--orange); text-decoration: none; font-weight: 700; }
 .site-footer h3 { margin: 0 0 8px; color: white; font-size: 15px; }
 .footer-note { width: min(var(--max), 100%); margin: 22px auto 0; border-top: 1px solid #3a3a3a; padding-top: 14px; font-size: 12px; color: #aaa; }
@@ -422,6 +428,7 @@ button, input, textarea, select { font: inherit; }
   }
   .review-grid { grid-template-columns: 1fr 1fr; }
   .hero { padding: 32px 18px; }
+  .logo-link img, .logo-link svg { width: 108px; height: 108px; }
   .offer-bar { flex-direction: column; align-items: flex-start; }
   .nav-call { display: inline-flex; }
 }

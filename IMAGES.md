@@ -48,4 +48,4 @@ Pexels photos are free to use, including commercially, under the [Pexels License
 
 ## Logo
 
-`public/logo.svg` is an original SVG created for this project.
+`public/logo.png` is the circular Cleveland Roofing Pros emblem supplied for this site. White margin around the circle was trimmed. Favicon files are derived from the same emblem.

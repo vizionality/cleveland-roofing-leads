@@ -20,7 +20,13 @@ export const metadata: Metadata = {
   },
   description:
     "Request roof repair, replacement, leak, storm damage, inspection, and gutter help for homes in Cleveland, Ohio.",
-  icons: { icon: "/logo.svg" },
+  icons: {
+    icon: [
+      { url: "/favicon.ico" },
+      { url: "/logo.png", type: "image/png" },
+    ],
+    apple: "/apple-touch-icon.png",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

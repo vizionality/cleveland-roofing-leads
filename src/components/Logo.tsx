@@ -4,10 +4,10 @@ export function Logo({ className }: { className?: string }) {
   return (
     <Image
       className={className}
-      src="/logo.svg"
+      src="/logo.png"
       alt="Cleveland Roofing Pros"
-      width={280}
-      height={78}
+      width={512}
+      height={512}
       priority
     />
   );

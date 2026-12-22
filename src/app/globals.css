@@ -123,6 +123,17 @@ button, input, textarea, select { font: inherit; }
   position: relative;
   z-index: 1;
 }
+/* Home page only: a photo in place of the roof watermark. */
+.hero-photo::before { content: none; }
+.hero-photo > .hero-media { position: absolute; inset: 0; z-index: 0; }
+.hero-photo .eyebrow { color: #ff9a62; }
+.hero-media img { object-fit: cover; object-position: center 60%; }
+.hero-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(20, 20, 20, 0.88) 0%, rgba(20, 20, 20, 0.74) 50%, rgba(20, 20, 20, 0.38) 100%);
+}
 .hero-grid {
   width: min(var(--max), 100%);
   margin: 0 auto;
@@ -210,7 +221,7 @@ button, input, textarea, select { font: inherit; }
 }
 .field textarea { resize: vertical; }
 .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.form-note { margin: 10px 0 0; font-size: 11px; color: #777; }
+.form-note { margin: 10px 0 0; font-size: 11px; color: var(--muted); }
 .form-error { color: var(--red); font-size: 13px; margin: 0 0 8px; }
 .hp { position: absolute; left: -10000px; opacity: 0; height: 0; width: 0; }
 .thanks {
@@ -550,6 +561,7 @@ button, input, textarea, select { font: inherit; }
     left: -62%;
     top: -4%;
   }
+  .hero-media::after { background: rgba(20, 20, 20, 0.78); }
   .page-hero::before {
     width: 150%;
     right: -34%;

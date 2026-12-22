@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
-import { site } from "@/config/site";
 import { breadcrumbSchema, graph } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Terms of Use",
   description:
-    "Placeholder terms for Cleveland Home Roofing. Sending a roofing request does not hire a contractor or guarantee a price.",
+    "Terms for using Cleveland Home Roofing. Sending a roofing request does not hire a contractor or guarantee a price.",
   path: "/terms",
 });
 
@@ -27,7 +27,7 @@ export default function TermsPage() {
         crumbs={[{ href: "/", label: "Home" }, { href: "/terms", label: "Terms of Use" }]}
         eyebrow="Legal"
         title="Terms of Use"
-        lead="These placeholder terms say that a roofing request is a follow-up ask, not a contract for repairs."
+        lead="What it means to send a roofing request through this site, and what it does not commit you to."
         source="terms"
         secondaryHref="/contact"
         secondaryLabel="Contact"
@@ -35,8 +35,7 @@ export default function TermsPage() {
       <section className="section">
         <div className="narrow prose">
           <p className="answer-first">
-            These placeholder terms say that a roofing request is a follow-up ask, not a contract for
-            repairs. Replace them with reviewed terms before launch.
+            A roofing request asks for a follow-up. It is not a contract for repairs.
           </p>
           <h2>Lead requests</h2>
           <p>
@@ -48,14 +47,9 @@ export default function TermsPage() {
             Blog articles are general homeowner information. They are not engineering, insurance, or
             legal advice.
           </p>
-          <h2>Placeholder content</h2>
-          <p>
-            Phone numbers and email addresses on this site are placeholders until real
-            details are supplied.
-          </p>
           <h2>Contact</h2>
           <p>
-            {site.email} · {site.phoneDisplay}
+            Send questions about these terms through the <Link href="/contact">contact page</Link>.
           </p>
         </div>
       </section>

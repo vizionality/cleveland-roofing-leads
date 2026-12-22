@@ -12,7 +12,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Contact",
   description:
-    "Request a Cleveland roofing callback for repair, replacement, leaks, storms, inspections, or gutters. Phone and email on this page are placeholders until launch.",
+    "Request a Cleveland roofing callback for repair, replacement, leaks, storms, inspections, or gutters. Send the form with your ZIP code.",
   path: "/contact",
   image: "/images/american-suburban.jpg",
   imageAlt: "Two-story suburban house with a gray shingle roof",

@@ -18,6 +18,7 @@ Pexels photos are free to use, including commercially, under the [Pexels License
 | `suburban-dusk.jpg` | Suburban house at dusk | Pexels contributor | https://www.pexels.com/photo/106399/ |
 | `house-gables.jpg` | White house with gables | Pexels contributor | https://www.pexels.com/photo/280222/ |
 | `house-craftsman.jpg` | Suburban house at sunset | Pexels contributor | https://www.pexels.com/photo/186077/ |
+| `hero-craftsman.jpg` | Home page hero: wider copy of `house-craftsman.jpg` | Pexels contributor | https://www.pexels.com/photo/186077/ |
 | `american-suburban.jpg` | Two-story suburban house | Curtis Adams | https://www.pexels.com/photo/american-suburban-family-house-4469133/ |
 | `brick-suburban.jpg` | Brick suburban house | Curtis Adams | https://www.pexels.com/photo/american-style-suburb-bungalow-with-small-yard-4469168/ |
 | `modern-house.jpg` | Two-story house exterior | Pexels contributor | https://www.pexels.com/photo/house-exterior-during-daytime-6422929/ |

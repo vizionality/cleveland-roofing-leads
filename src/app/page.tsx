@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CtaBanner } from "@/components/CtaBanner";
@@ -24,7 +25,10 @@ export default function HomePage() {
   return (
     <>
       <section className="hero-shell">
-        <div className="hero">
+        <div className="hero hero-photo">
+          <div className="hero-media">
+            <Image src="/images/hero-craftsman.jpg" alt="" fill priority quality={50} sizes="100vw" />
+          </div>
           <div className="hero-grid">
             <div>
               <p className="eyebrow">Roof repair, replacement, and storm help in Cleveland</p>

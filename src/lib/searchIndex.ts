@@ -114,7 +114,11 @@ export const searchIndex: SearchEntry[] = [
     summary: service.summary,
     href: `/services/${service.slug}`,
     topics: uniqueWords(service.eyebrow, service.formIssue, ...service.bullets),
-    words: uniqueWords(service.intro, ...service.details),
+    words: uniqueWords(
+      service.intro,
+      ...service.details,
+      ...(service.sections ?? []).flatMap((section) => [section.heading, ...section.paragraphs, ...(section.bullets ?? [])]),
+    ),
   })),
   ...mainPages.map((page): SearchEntry => ({ kind: "Page", ...page, words: page.words ?? "" })),
   ...areas.map((area): SearchEntry => ({

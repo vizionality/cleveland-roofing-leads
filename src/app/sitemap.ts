@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { areas } from "@/data/areas";
-import { posts } from "@/data/posts";
+import { posts, postUpdated } from "@/data/posts";
 import { services } from "@/data/services";
 import { absoluteUrl } from "@/lib/seo";
 
@@ -24,7 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...posts.map((post) => ({
       url: absoluteUrl(`/blog/${post.slug}`),
-      lastModified: post.date,
+      lastModified: postUpdated(post),
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),

@@ -73,7 +73,7 @@ export const areas: AreaPage[] = [
   {
     slug: "cleveland",
     name: "Cleveland",
-    title: "Cleveland Roof Repair and Replacement Requests",
+    title: "Roofing Help for Cleveland, OH Neighborhoods",
     description:
       "Roofing requests for Cleveland homes, from older gabled houses and brick two-stories to later residential streets. Repair, leaks, storms, inspections, and gutters.",
     eyebrow: "City of Cleveland",
@@ -154,6 +154,7 @@ export const areas: AreaPage[] = [
           { href: "/services/leak-repair", label: "Roof leak repair" },
           { href: "/services/roof-repair", label: "Roof repair" },
           { href: "/blog/ice-dams-cleveland-roofs", label: "Ice dams on Cleveland roofs" },
+          { href: "/blog/pitched-and-low-slope-roofs-cleveland", label: "Low-slope roofing guide" },
           { href: "/service-area/lakewood", label: "Lakewood" },
           { href: "/service-area/cleveland-heights", label: "Cleveland Heights" },
         ],
@@ -181,7 +182,7 @@ export const areas: AreaPage[] = [
   {
     slug: "lakewood",
     name: "Lakewood",
-    title: "Lakewood Roofing Requests Near Lake Erie",
+    title: "Roof Repair & Replacement in Lakewood, OH",
     description:
       "Roof repair, leak, storm, inspection, and gutter requests for Lakewood homes, including older doubles and houses close to Lake Erie.",
     eyebrow: "Lakewood, Ohio",
@@ -225,6 +226,7 @@ export const areas: AreaPage[] = [
         ],
         links: [
           { href: "/blog/signs-you-need-roof-repair-cleveland", label: "Signs a roof needs repair" },
+          { href: "/blog/pitched-and-low-slope-roofs-cleveland", label: "Low-slope porch and addition roofs" },
           { href: "/services/leak-repair", label: "Leak repair requests" },
         ],
       },
@@ -285,7 +287,7 @@ export const areas: AreaPage[] = [
   {
     slug: "parma",
     name: "Parma",
-    title: "Parma Roofing Requests for Suburban Homes",
+    title: "Roof Repair & Replacement in Parma, OH",
     description:
       "Roof repair, replacement, inspection, and gutter requests for Parma homes, including many post-war ranches and Cape Cod houses.",
     eyebrow: "Parma, Ohio",
@@ -373,7 +375,7 @@ export const areas: AreaPage[] = [
   {
     slug: "cleveland-heights",
     name: "Cleveland Heights",
-    title: "Cleveland Heights Roofing and Older-Home Requests",
+    title: "Roof Repair & Replacement in Cleveland Heights, OH",
     description:
       "Roofing requests for Cleveland Heights homes, including older houses, mature trees, steep roofs, and ice or leak problems.",
     eyebrow: "Cleveland Heights, Ohio",
@@ -473,7 +475,7 @@ export const areas: AreaPage[] = [
   {
     slug: "shaker-heights",
     name: "Shaker Heights",
-    title: "Shaker Heights Roofing Requests for Larger Older Homes",
+    title: "Roof Repair & Replacement in Shaker Heights, OH",
     description:
       "Roof repair, replacement, inspection, and leak requests for Shaker Heights homes, including larger older houses and varied roof forms.",
     eyebrow: "Shaker Heights, Ohio",
@@ -576,7 +578,7 @@ export const areas: AreaPage[] = [
   {
     slug: "euclid",
     name: "Euclid",
-    title: "Euclid Roofing Requests on the East Lakeshore",
+    title: "Roof Repair & Replacement in Euclid, OH",
     description:
       "Roof repair, storm, leak, and gutter requests for Euclid homes, including lakeshore wind exposure and a mix of older and later housing.",
     eyebrow: "Euclid, Ohio",
@@ -633,7 +635,7 @@ export const areas: AreaPage[] = [
         heading: "Euclid requests often start after wind",
         intro: "If the damage followed a storm, the storm-damage page and the documentation guide are the useful next reads.",
         links: [
-          { href: "/services/storm-damage", label: "Storm and leak damage" },
+          { href: "/services/storm-damage", label: "Storm damage roof repair" },
           { href: "/blog/cleveland-storm-damage-roof-what-to-do-first", label: "What to do after storm damage" },
           { href: "/service-area/cleveland", label: "Cleveland" },
           { href: "/service-area/south-euclid", label: "South Euclid" },
@@ -682,7 +684,7 @@ export const areas: AreaPage[] = [
   {
     slug: "garfield-heights",
     name: "Garfield Heights",
-    title: "Garfield Heights Roofing Requests South of Cleveland",
+    title: "Roof Repair & Replacement in Garfield Heights, OH",
     description:
       "Roof repair, leak, inspection, and gutter requests for Garfield Heights homes, including bungalows and later suburban houses.",
     eyebrow: "Garfield Heights, Ohio",
@@ -781,7 +783,7 @@ export const areas: AreaPage[] = [
   {
     slug: "maple-heights",
     name: "Maple Heights",
-    title: "Maple Heights Roofing Requests for Mid-Century Homes",
+    title: "Roof Repair & Replacement in Maple Heights, OH",
     description:
       "Roof repair, replacement, inspection, and gutter requests for Maple Heights homes, including many mid-century and post-war houses.",
     eyebrow: "Maple Heights, Ohio",
@@ -845,6 +847,7 @@ export const areas: AreaPage[] = [
         ],
         links: [
           { href: "/services/roof-replacement", label: "Roof replacement" },
+          { href: "/blog/pitched-and-low-slope-roofs-cleveland", label: "Low-slope roof materials" },
           { href: "/blog/fall-roof-inspection-before-cleveland-winter", label: "Fall inspection guide" },
         ],
       },
@@ -883,7 +886,7 @@ export const areas: AreaPage[] = [
   {
     slug: "south-euclid",
     name: "South Euclid",
-    title: "South Euclid Roofing Requests for East-Side Homes",
+    title: "Roof Repair & Replacement in South Euclid, OH",
     description:
       "Roof repair, leak, inspection, and gutter requests for South Euclid homes, including older residential streets and tree-lined blocks.",
     eyebrow: "South Euclid, Ohio",
@@ -976,7 +979,7 @@ export const areas: AreaPage[] = [
   {
     slug: "university-heights",
     name: "University Heights",
-    title: "University Heights Roofing Requests on Compact Lots",
+    title: "Roof Repair & Replacement in University Heights, OH",
     description:
       "Roof repair, leak, inspection, and gutter requests for University Heights homes on compact lots with older housing.",
     eyebrow: "University Heights, Ohio",
@@ -1079,7 +1082,7 @@ export const areas: AreaPage[] = [
   {
     slug: "brooklyn",
     name: "Brooklyn",
-    title: "Brooklyn Ohio Roofing Requests Southwest of Cleveland",
+    title: "Roof Repair & Replacement in Brooklyn, OH",
     description:
       "Roof repair, leak, storm, and gutter requests for Brooklyn, Ohio homes southwest of Cleveland. This page is for Brooklyn, Ohio, not Brooklyn, New York.",
     eyebrow: "Brooklyn, Ohio",
@@ -1172,7 +1175,7 @@ export const areas: AreaPage[] = [
   {
     slug: "parma-heights",
     name: "Parma Heights",
-    title: "Parma Heights Roofing Requests Next to Parma",
+    title: "Roof Repair & Replacement in Parma Heights, OH",
     description:
       "Roof repair, replacement, inspection, and gutter requests for Parma Heights homes, a south suburb next to Parma.",
     eyebrow: "Parma Heights, Ohio",
@@ -1258,7 +1261,7 @@ export const areas: AreaPage[] = [
   {
     slug: "fairview-park",
     name: "Fairview Park",
-    title: "Fairview Park Roofing Requests on the West Side",
+    title: "Roof Repair & Replacement in Fairview Park, OH",
     description:
       "Roof repair, replacement, inspection, and gutter requests for Fairview Park homes, a west suburb with many mid-century houses.",
     eyebrow: "Fairview Park, Ohio",
@@ -1361,7 +1364,7 @@ export const areas: AreaPage[] = [
   {
     slug: "rocky-river",
     name: "Rocky River",
-    title: "Rocky River Roofing Requests on the West Lakeshore",
+    title: "Roof Repair & Replacement in Rocky River, OH",
     description:
       "Roof repair, storm, leak, and inspection requests for Rocky River homes, a west suburb with Lake Erie exposure.",
     eyebrow: "Rocky River, Ohio",
@@ -1468,7 +1471,7 @@ export const areas: AreaPage[] = [
   {
     slug: "westlake",
     name: "Westlake",
-    title: "Westlake Roofing Requests for Later Suburban Homes",
+    title: "Roof Repair & Replacement in Westlake, OH",
     description:
       "Roof repair, replacement, inspection, and gutter requests for Westlake homes, including many later suburban houses on larger lots.",
     eyebrow: "Westlake, Ohio",
@@ -1570,7 +1573,7 @@ export const areas: AreaPage[] = [
   {
     slug: "strongsville",
     name: "Strongsville",
-    title: "Strongsville Roofing Requests for Southwest Suburban Homes",
+    title: "Roof Repair & Replacement in Strongsville, OH",
     description:
       "Roof repair, replacement, inspection, and storm requests for Strongsville homes, including many later suburban houses southwest of Cleveland.",
     eyebrow: "Strongsville, Ohio",

@@ -11,6 +11,13 @@ export type Service = {
   intro: string;
   bullets: string[];
   details: string[];
+  /** Longer guidance shown below the overview. */
+  sections?: {
+    heading: string;
+    paragraphs: string[];
+    bullets?: string[];
+    links?: { href: string; label: string }[];
+  }[];
 };
 
 export const services: Service[] = [
@@ -62,9 +69,9 @@ export const services: Service[] = [
   },
   {
     slug: "storm-damage",
-    title: "Storm and Leak Damage",
+    title: "Storm Damage Roof Repair",
     eyebrow: "After wind, hail, or heavy rain",
-    summary: "Get a roof checked after Cleveland storms, then decide on repair or a claim.",
+    summary: "Get wind or hail damage checked after a Cleveland storm, then decide on a repair or an insurance claim.",
     heroText:
       "Stay off the roof and look from the ground for missing shingles, dented vents, and fallen branches. Photograph what you can see safely, and check ceilings for new stains. Tell us when the storm hit and what changed, so a local contractor can follow up about an inspection, temporary protection, or repairs.",
     image: "/images/storm-lightning.jpg",
@@ -81,6 +88,49 @@ export const services: Service[] = [
     details: [
       "Photograph damage from the ground and keep receipts for temporary protection. If you plan to file a claim, your insurer will explain the process for your policy.",
       "A local inspection can separate cosmetic wear from damage that needs repair before the next rain.",
+    ],
+    sections: [
+      {
+        heading: "What wind damage looks like on a roof",
+        paragraphs: [
+          "Wind usually catches the edges first: the eaves, the ridge, and the corners. A shingle can lift, lose its seal, and settle back down, so the roof may look normal from the yard and still let water in later. Homes near Lake Erie, such as those in Lakewood, Euclid, and Rocky River, can take stronger wind off the water.",
+        ],
+        bullets: [
+          "Shingles that are missing, creased, or flapping",
+          "Ridge caps or metal edging out of line",
+          "Shingle pieces or loose granules in the yard and gutters",
+          "New ceiling stains after wind-driven rain",
+        ],
+      },
+      {
+        heading: "What hail damage looks like",
+        paragraphs: [
+          "Hail can knock granules off shingles and leave dark, bruised spots that are hard to see from the ground. Dents in gutters, downspouts, and metal vents are easier clues. If you find them, ask for the shingles to be checked too.",
+        ],
+      },
+      {
+        heading: "Repair or replacement after a storm?",
+        paragraphs: [
+          "A repair may be enough when damage is limited to a few shingles, one vent, or a short run of flashing. Replacement is more likely when several slopes are damaged or the shingles are too brittle to repair. Ask for photos of each slope and a written scope, so you can see what the recommendation is based on.",
+        ],
+      },
+      {
+        heading: "Wind damage and roof insurance claims",
+        paragraphs: [
+          "Homeowners policies often cover sudden wind and hail damage, but not ordinary wear. Coverage, deductibles, and deadlines depend on your policy, and your insurer makes the decision. Contact your insurer or agent promptly if you plan to file.",
+        ],
+        bullets: [
+          "Write down the date of the storm and photograph the damage before any temporary repair, if it is safe",
+          "Take reasonable steps to prevent more damage, and keep the receipts",
+          "Ask whether you have a separate wind and hail deductible",
+          "Ask whether the roof is covered at replacement cost or at its depreciated value",
+          "Get more than one written estimate, and be wary of anyone who promises that a claim will be approved",
+        ],
+        links: [
+          { href: "/blog/roof-insurance-claim-northeast-ohio", label: "Roof insurance claims in Northeast Ohio" },
+          { href: "/blog/cleveland-storm-damage-roof-what-to-do-first", label: "First steps after storm damage" },
+        ],
+      },
     ],
   },
   {

@@ -3,11 +3,19 @@ export type Post = {
   title: string;
   description: string;
   date: string;
+  /** Date of the last real content change. Defaults to defaultPostUpdated. */
+  updated?: string;
   image: string;
   imageAlt: string;
   serviceIssue: string;
   sections: { heading: string; paragraphs: string[]; bullets?: string[] }[];
 };
+
+const defaultPostUpdated = "2026-12-22";
+
+export function postUpdated(post: Post) {
+  return post.updated ?? defaultPostUpdated;
+}
 
 export const posts: Post[] = [
   {
@@ -243,35 +251,84 @@ export const posts: Post[] = [
   },
   {
     slug: "pitched-and-low-slope-roofs-cleveland",
-    title: "Pitched Roofs, Low-Slope Roofs, and Cleveland Housing Stock",
+    title: "Low-Slope Roofing in Cleveland: Materials, Leaks, and Repair",
     description:
-      "How roof shape affects leaks, snow, and repair choices on Cleveland bungalows, colonials, and older multi-family homes.",
+      "What counts as a low-slope roof, which materials suit it, why it leaks, and when to repair or replace it on a Cleveland home.",
     date: "2026-08-04",
+    updated: "2026-12-25",
     image: "/images/cleveland-carroll.jpg",
     imageAlt: "Brick house with a pitched asphalt roof on Carroll Avenue in Cleveland",
     serviceIssue: "Roof inspection",
     sections: [
       {
-        heading: "Cleveland houses are not one roof type",
+        heading: "What counts as a low-slope roof?",
         paragraphs: [
-          "Ohio City, Tremont, and older east-side streets have steep gables, dormers, and additions built in different decades. Suburbs add ranches, split-levels, and houses with low-slope porch roofs. Each shape sheds water differently.",
+          "Roof pitch is written as inches of rise for every 12 inches of run. A roof that rises 3 inches or less over 12 inches (3:12) is commonly called low-slope. A steeper roof is called pitched or steep-slope. A roof that looks flat should still have a slight slope so water can reach a gutter or drain.",
+          "Many Cleveland houses have both. Ohio City, Tremont, and older east-side streets have steep gables and dormers, often with a rear addition or porch at a much lower pitch. Suburban ranches and split-levels may have a low-slope porch or garage roof beside the main one.",
         ],
       },
       {
-        heading: "Pitched asphalt roofs",
+        heading: "Can you put shingles on a low-pitch roof?",
         paragraphs: [
-          "Steeper roofs usually shed snow and rain faster, but valleys, chimneys, and dormer walls still collect water. Wind can lift ridge caps. Ice dams form at the eaves even on steep roofs if attic heat is uneven.",
-        ],
-      },
-      {
-        heading: "Low-slope sections",
-        paragraphs: [
-          "Porch roofs, rear additions, and some duplexes use low-slope membranes rather than shingles. Ponding water, open seams, and failed edge metal are common leak sources. A shingle crew and a low-slope repair are not always the same skill set, so describe the roof when you request help.",
+          "Sometimes. Shingles shed water downhill, but they are not a waterproof sheet. When water moves slowly or backs up, it can get underneath them. The pitch decides what is suitable:",
         ],
         bullets: [
-          "Note whether the leak is under a porch or a main slope",
-          "Mention flat or nearly flat sections",
-          "Share photos of the house from the street if you can",
+          "Below 2:12: standard asphalt shingles are not suitable, so the roof needs a low-slope material",
+          "From 2:12 to 4:12: model building codes allow asphalt shingles with extra underlayment, but the shingle maker's instructions and local rules still apply",
+          "4:12 and steeper: asphalt shingles with standard underlayment are the usual choice",
+        ],
+      },
+      {
+        heading: "Low-slope roofing materials",
+        paragraphs: [
+          "Low-slope roofs are usually covered with a membrane, which is a continuous sheet with sealed seams. The right one depends on the existing roof, foot traffic, nearby walls, and how the water drains.",
+        ],
+        bullets: [
+          "EPDM: a rubber sheet, often black, and what many people mean by a rubber roof",
+          "TPO and PVC: plastic sheets, often white, with seams that are usually welded with hot air",
+          "Modified bitumen: asphalt-based rolls installed in overlapping layers",
+          "Built-up roofing: layers of asphalt and felt, found on some older buildings",
+        ],
+      },
+      {
+        heading: "Why low-slope roofs leak in Cleveland",
+        paragraphs: [
+          "Water leaves a low-slope roof slowly, so a small opening stays wet for longer. Snow can also sit on it for days, then melt and refreeze around seams and drains. Most leaks start at an edge, a seam, or a joint rather than in the middle of the sheet.",
+        ],
+        bullets: [
+          "Seams that have opened or lifted",
+          "Loose metal at the roof edge",
+          "Worn flashing where a porch or addition meets the house wall",
+          "Clogged gutters or drains that hold water on the roof",
+          "Ponding, which means water still standing about 48 hours after rain in drying weather",
+          "Blisters, cracks, or punctures from branches and foot traffic",
+        ],
+      },
+      {
+        heading: "Repair or replace a low-slope roof?",
+        paragraphs: [
+          "A repair may be enough when the problem is one seam, one puncture, or a short run of flashing and the rest of the membrane is sound. Patches need to be compatible with the existing material. Ordinary roof cement is often a short-term fix and can damage some membranes.",
+          "Replacement is more likely when leaks keep returning in different places, the layers under the membrane are wet, or the surface is cracked across a wide area. If water ponds in the same spot every time, ask whether the quote corrects the drainage. A new sheet over the same low spot will still hold water.",
+        ],
+      },
+      {
+        heading: "How pitched roofs behave differently",
+        paragraphs: [
+          "Steeper roofs usually shed snow and rain faster, but valleys, chimneys, and dormer walls still collect water. Wind can lift ridge caps. Ice dams form at the eaves even on steep roofs if attic heat is uneven.",
+          "Where a pitched roof drains onto a low-slope one, the lower roof takes the runoff from both. That joint deserves a close look during any inspection.",
+        ],
+      },
+      {
+        heading: "What to include when you ask for help",
+        paragraphs: [
+          "Stay off the roof. A shingle crew and a low-slope crew do not always have the same skills, so these details help route the request.",
+        ],
+        bullets: [
+          "Whether the leak is under a porch, an addition, or the main roof",
+          "Any flat or nearly flat sections, and what they are covered with if you know",
+          "Whether water stands on the roof after rain, if you can see it from a window",
+          "The roof's approximate age and any past patches",
+          "Photos of the house from the street",
         ],
       },
     ],

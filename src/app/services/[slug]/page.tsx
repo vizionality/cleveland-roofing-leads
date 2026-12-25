@@ -17,11 +17,13 @@ type Props = { params: Promise<{ slug: string }> };
 const relatedPosts: Record<string, { href: string; label: string }[]> = {
   "roof-repair": [
     { href: "/blog/signs-you-need-roof-repair-cleveland", label: "8 signs you need a roof repair" },
+    { href: "/blog/pitched-and-low-slope-roofs-cleveland", label: "Low-slope roof repair guide" },
     { href: "/services/leak-repair", label: "Roof leak repair" },
   ],
   "roof-replacement": [
     { href: "/blog/roof-replacement-cost-cleveland", label: "What affects replacement cost" },
     { href: "/blog/choosing-shingles-cleveland-weather", label: "Choosing shingles for Cleveland weather" },
+    { href: "/blog/pitched-and-low-slope-roofs-cleveland", label: "Low-slope roofing materials and options" },
   ],
   "storm-damage": [
     { href: "/blog/cleveland-storm-damage-roof-what-to-do-first", label: "What to do after storm damage" },
@@ -30,6 +32,7 @@ const relatedPosts: Record<string, { href: string; label: string }[]> = {
   "leak-repair": [
     { href: "/blog/ice-dams-cleveland-roofs", label: "Ice dams on Cleveland roofs" },
     { href: "/blog/gutters-downspouts-roof-leaks", label: "Gutters and roof leaks" },
+    { href: "/blog/pitched-and-low-slope-roofs-cleveland", label: "Why low-slope roofs leak" },
   ],
   "roof-inspection": [
     { href: "/blog/fall-roof-inspection-before-cleveland-winter", label: "Fall roof inspection before winter" },
@@ -128,6 +131,34 @@ export default async function ServicePage({ params }: Props) {
           </div>
         </div>
       </section>
+      {service.sections?.length ? (
+        <section className="section section-cream">
+          <div className="narrow prose">
+            {service.sections.map((section) => (
+              <section key={section.heading}>
+                <h2>{section.heading}</h2>
+                {section.paragraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+                {section.bullets ? (
+                  <ul>
+                    {section.bullets.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                ) : null}
+                {section.links ? (
+                  <ul className="related-links">
+                    {section.links.map((link) => (
+                      <li key={link.href}><Link href={link.href}>{link.label}</Link></li>
+                    ))}
+                  </ul>
+                ) : null}
+              </section>
+            ))}
+          </div>
+        </section>
+      ) : null}
       <HowItWorks
         intro={`A short path to request ${service.title.toLowerCase()} help for a Cleveland home.`}
       />

@@ -7,7 +7,7 @@ import { FaqSection } from "@/components/FaqSection";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteImage } from "@/components/SiteImage";
 import { postAnswers, postFaqs } from "@/data/faqs";
-import { getPost, posts } from "@/data/posts";
+import { getPost, posts, postUpdated } from "@/data/posts";
 import { formatDate } from "@/lib/formatDate";
 import { breadcrumbSchema, faqSchema, graph, organizationSchema } from "@/lib/schema";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
@@ -15,7 +15,7 @@ import { absoluteUrl, pageMetadata } from "@/lib/seo";
 type Props = { params: Promise<{ slug: string }> };
 
 const relatedService: Record<string, { href: string; label: string }> = {
-  "Storm or wind damage": { href: "/services/storm-damage", label: "Storm and leak damage" },
+  "Storm or wind damage": { href: "/services/storm-damage", label: "Storm damage roof repair" },
   "Roof leak": { href: "/services/leak-repair", label: "Roof leak repair" },
   "Roof replacement estimate": { href: "/services/roof-replacement", label: "Roof replacement" },
   "Missing or damaged shingles": { href: "/services/roof-repair", label: "Roof repair" },
@@ -63,7 +63,7 @@ export default async function BlogPostPage({ params }: Props) {
             headline: post.title,
             description: post.description,
             datePublished: post.date,
-            dateModified: "2026-12-22",
+            dateModified: postUpdated(post),
             image: absoluteUrl(post.image),
             mainEntityOfPage: absoluteUrl(`/blog/${post.slug}`),
             author: { "@id": organizationSchema()["@id"] },
@@ -92,7 +92,7 @@ export default async function BlogPostPage({ params }: Props) {
           <article className="prose">
             <p className="meta-line">
               By Cleveland Home Roofing · Published <time dateTime={post.date}>{formatDate(post.date)}</time> · Updated{" "}
-              <time dateTime="2026-12-22">{formatDate("2026-12-22")}</time>
+              <time dateTime={postUpdated(post)}>{formatDate(postUpdated(post))}</time>
             </p>
             <p className="answer-first">{answer}</p>
             <div className="photo-round" style={{ marginBottom: 20 }}>

@@ -283,8 +283,12 @@ export const postFaqs: Record<string, FaqItem[]> = {
   ],
   "pitched-and-low-slope-roofs-cleveland": [
     {
-      q: "Are Cleveland roofs all the same type?",
-      a: "No. Older city homes often have steep gables, dormers, and additions. Suburbs add ranches and low-slope porch roofs. Each shape sheds water differently.",
+      q: "What pitch is a low-slope roof?",
+      a: "A roof that rises 3 inches or less for every 12 inches of run (3:12) is commonly called low-slope. Anything steeper is a pitched or steep-slope roof.",
+    },
+    {
+      q: "Is a rubber roof the same as a low-slope roof?",
+      a: "No. Low-slope describes the pitch. A rubber roof is one covering used on it, usually an EPDM sheet. TPO, PVC, and modified bitumen are other common choices.",
     },
     {
       q: "Can a steep roof still get ice dams?",
@@ -353,7 +357,7 @@ export const postAnswers: Record<string, string> = {
   "roof-insurance-claim-northeast-ohio":
     "After a Northeast Ohio storm, document damage, protect the house if you can do so safely, and talk with your insurer if you intend to file. This guide is not a coverage decision.",
   "pitched-and-low-slope-roofs-cleveland":
-    "Cleveland housing includes steep pitched roofs and low-slope porch or addition roofs. The shape changes how snow, rain, and leaks behave, so describe the roof when you request help.",
+    "A low-slope roof rises 3 inches or less for every 12 inches of run. It usually needs a membrane such as EPDM, TPO, or modified bitumen rather than standard shingles, and most leaks start at seams, edges, and wall joints.",
   "fall-roof-inspection-before-cleveland-winter":
     "A fall roof inspection in Cleveland looks for small openings, tired flashing, and gutter problems before snow and ice make those issues harder and more expensive to reach.",
   "gutters-downspouts-roof-leaks":
